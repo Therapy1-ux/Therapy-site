@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Start here | THERAPY™ Eltham</title>
+<meta name="description" content="Not sure where to begin? Answer two quick questions and we'll point you to the right starting point at THERAPY™ Eltham.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Open+Sans:wght@400;500;600;700&family=Marcellus&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;background:#FFFFFF;-webkit-font-smoothing:antialiased}a{color:#7C5B38;text-decoration:none}a:hover{color:#4E361F}button{font:inherit;color:inherit}::selection{background:#E8C9A6;color:#31261D}@keyframes tilesL{from{transform:translateX(0)}to{transform:translateX(-50%)}}@keyframes tilesR{from{transform:translateX(-50%)}to{transform:translateX(0)}}@media (prefers-reduced-motion:reduce){[data-marquee]{animation:none!important}}</style>
+</helmet>
+<div style="min-height:100vh;display:flex;flex-direction:column;font-family:'Open Sans',sans-serif;color:#1F1A15;background:#FFFFFF">
+  <header style="position:sticky;top:0;z-index:20;background:rgba(255,255,255,0.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)">
+    <div style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:14px clamp(16px,4vw,36px)">
+      <div style="display:flex;align-items:center">
+        <sc-if value="{{ canGoBack }}" hint-placeholder-val="{{ false }}">
+          <button type="button" onClick="{{ back }}" aria-label="Back" style="display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;border:1px solid rgba(49,38,29,0.14);background:#FFFFFF;font-size:18px;color:#31261D;cursor:pointer" style-hover="border-color:#A87A42">←</button>
+        </sc-if>
+      </div>
+      <a href="index.html" style="display:flex;align-items:center"><img src="uploads/therapy-wordmark-brass.png" alt="THERAPY" style="height:24px;width:auto;display:block"></a>
+      <div style="display:flex;justify-content:flex-end;font-size:13px;font-weight:600;color:#7A6B5C">{{ stepNum }} / 3</div>
+    </div>
+    <div style="height:3px;background:rgba(49,38,29,0.08)"><div style="height:100%;width:{{ progress }};background:#A87A42;transition:width .45s ease"></div></div>
+  </header>
+
+  <main style="flex:1;width:100%;padding:clamp(36px,6vw,64px) clamp(16px,4vw,36px) 72px">
+    <sc-if value="{{ isReason }}" hint-placeholder-val="{{ true }}">
+      <section data-screen-label="00 Hero" style="margin:calc(-1 * clamp(36px,6vw,64px)) calc(-1 * clamp(16px,4vw,36px)) 0;background:#FFFFFF;overflow:hidden">
+        <div style="display:flex;flex-wrap:wrap;align-items:stretch;min-height:calc(100vh - 75px)">
+          <div style="flex:1 1 480px;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:clamp(48px,7vw,120px) clamp(20px,5vw,96px)">
+            <span style="display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#4E361F;background:#F3E6D4;border-radius:999px;padding:8px 14px;margin-bottom:24px"><span style="width:7px;height:7px;border-radius:999px;background:#A87A42"></span>THERAPY™ Eltham</span>
+            <h1 style="font-family:'Open Sans',sans-serif;font-weight:600;font-size:clamp(48px,6.4vw,124px);line-height:0.96;letter-spacing:-0.05em;color:#1F1A15;margin:0 0 24px;max-width:10em;text-wrap:balance">Care for the whole of you.</h1>
+            <p style="font-size:clamp(16px,1.4vw,24px);line-height:1.55;color:#5F5347;margin:0 0 36px;max-width:28em">Mental health, movement, recovery and clinical care, together in one considered space.</p>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px">
+              <a href="#reasons" style="display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 34px;border-radius:999px;background:#1F1A15;color:#FFFFFF;font-size:16px;font-weight:600" style-hover="background:#4E361F;color:#FFFFFF">Find your starting point</a>
+              <span style="display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:#6B5D50"><span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;border:1.5px solid #A87A42;font-size:11px;color:#A87A42">◷</span>Takes under a minute</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:40px;padding-top:24px;border-top:1px solid rgba(31,26,21,0.08);font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#7A6B5C">
+              <span>Psychologists</span><span>Registered nurses</span><span>Physiotherapists</span><span>Myotherapists</span><span>Breathwork facilitators</span><span>Studio coaches</span>
+            </div>
+          </div>
+          <div style="flex:1.15 1 480px;min-width:0;position:relative;min-height:clamp(480px,70vh,1100px)">
+            <div style="position:absolute;inset:0;border-radius:clamp(0px,2vw,40px) 0 0 clamp(0px,2vw,40px);background:#E7DECC url('uploads/THERAPY_Services_Area_01.jpg') center/cover no-repeat"></div>
+            <div style="position:absolute;top:clamp(24px,8%,120px);right:clamp(20px,6%,120px);width:min(clamp(250px,16vw,340px),70%);background:#FFFFFF;border-radius:20px;padding:16px 18px;box-shadow:0 24px 48px -20px rgba(31,26,21,0.35),0 2px 6px rgba(31,26,21,0.06)">
+              <div style="font-size:11px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#7A6B5C;margin-bottom:10px">Good places to start</div>
+              <div style="display:flex;flex-direction:column;gap:9px;font-size:14px;font-weight:600;color:#1F1A15">
+                <span style="display:flex;align-items:center;gap:10px"><span style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:999px;background:#F3E6D4;color:#7C5B38;font-size:11px">✓</span>Nurse consultation</span>
+                <span style="display:flex;align-items:center;gap:10px"><span style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:999px;background:#F3E6D4;color:#7C5B38;font-size:11px">✓</span>Psychology</span>
+                <span style="display:flex;align-items:center;gap:10px"><span style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:999px;background:#F3E6D4;color:#7C5B38;font-size:11px">✓</span>Sleep support</span>
+              </div>
+            </div>
+            <div style="position:absolute;bottom:clamp(24px,8%,120px);left:clamp(20px,6%,120px);width:min(clamp(270px,17vw,360px),76%);background:#FFFFFF;border-radius:20px;padding:16px 18px;box-shadow:0 24px 48px -20px rgba(31,26,21,0.35),0 2px 6px rgba(31,26,21,0.06)">
+              <div style="font-size:11px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#7A6B5C;margin-bottom:10px">Your profile</div>
+              <div style="font-size:12.5px;color:#7A6B5C;margin-bottom:6px">Here for</div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px">
+                <span style="font-size:13px;font-weight:600;color:#4E361F;background:#F3E6D4;border-radius:999px;padding:6px 12px">Sleep</span>
+                <span style="font-size:13px;font-weight:600;color:#4E361F;background:#F3E6D4;border-radius:999px;padding:6px 12px">Stress</span>
+                <span style="font-size:13px;font-weight:600;color:#1F1A15;border:1px solid rgba(31,26,21,0.14);border-radius:999px;padding:5px 12px">Talk first</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section data-screen-label="00 Built around you" style="margin:0 calc(-1 * clamp(16px,4vw,36px)) clamp(48px,7vw,80px);padding:clamp(48px,7vw,88px) 0 clamp(40px,6vw,64px);background:#F6F3EF;overflow:hidden">
+        <div style="text-align:center;max-width:min(1100px,90vw);margin:0 auto clamp(32px,5vw,64px);padding:0 clamp(16px,4vw,36px)">
+          <h2 style="font-family:'Open Sans',sans-serif;font-weight:600;font-size:clamp(40px,5vw,104px);line-height:1.02;letter-spacing:-0.035em;margin:0 0 16px;text-wrap:balance">Care built around your nervous system.</h2>
+          <p style="font-size:16.5px;line-height:1.65;color:#5F5347;margin:0 auto;max-width:34em;text-wrap:pretty">Stress, sleep, digestion and mood are closely connected. We look at mind and gut together, through psychology, nourishment, naturopathy, movement and recovery, so you can find the right place to start.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div style="overflow:hidden"><div data-marquee="" style="display:flex;gap:14px;width:max-content;animation:tilesL 60s linear infinite">
+            <sc-for list="{{ tilesA }}" as="t" hint-placeholder-count="12">
+              <div style="position:relative;flex:none;width:clamp(200px,22vw,440px);aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:#D9CDB8 center/cover no-repeat;background-image:url('{{ t.img }}')">
+                <span style="position:absolute;left:12px;bottom:12px;right:12px;display:flex;flex-direction:column;align-items:flex-start;gap:6px"><span style="font-size:10.5px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#FFFFFF;background:rgba(31,26,21,0.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:999px;padding:5px 10px">{{ t.tag }}</span><span style="font-size:14px;font-weight:600;color:#1F1A15;background:rgba(255,255,255,0.94);border-radius:999px;padding:7px 14px">{{ t.label }}</span></span>
+              </div>
+            </sc-for>
+          </div></div>
+          <div style="overflow:hidden"><div data-marquee="" style="display:flex;gap:14px;width:max-content;animation:tilesR 70s linear infinite">
+            <sc-for list="{{ tilesB }}" as="t" hint-placeholder-count="12">
+              <div style="position:relative;flex:none;width:clamp(200px,22vw,440px);aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:#D9CDB8 center/cover no-repeat;background-image:url('{{ t.img }}')">
+                <span style="position:absolute;left:12px;bottom:12px;right:12px;display:flex;flex-direction:column;align-items:flex-start;gap:6px"><span style="font-size:10.5px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#FFFFFF;background:rgba(31,26,21,0.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:999px;padding:5px 10px">{{ t.tag }}</span><span style="font-size:14px;font-weight:600;color:#1F1A15;background:rgba(255,255,255,0.94);border-radius:999px;padding:7px 14px">{{ t.label }}</span></span>
+              </div>
+            </sc-for>
+          </div></div>
+        </div>
+      </section>
+      <section data-screen-label="00 Connected" style="margin:0 calc(-1 * clamp(16px,4vw,36px));background:#EDE3D5">
+        <img src="uploads/IMG_8570.PNG" alt="THERAPY women's and men's at-home blood collection kits with the My THERAPY app showing a collection guide and a response profile" style="display:block;width:100%;height:auto">
+      </section>
+      <section data-screen-label="00 Read in context" style="position:relative;margin:0 calc(-1 * clamp(16px,4vw,36px)) clamp(48px,7vw,80px);min-height:100vh;display:flex;align-items:center;padding:clamp(56px,6vw,120px) clamp(16px,4vw,80px);background:#1A130D;overflow:hidden;color:#F7EFE2">
+        <div style="position:absolute;inset:0;background:url('uploads/web-relaxation-area-01.jpg') center/cover no-repeat;opacity:0.5;filter:blur(1px);transform:scale(1.03)"></div>
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(26,19,13,0.15) 0%,rgba(26,19,13,0.7) 75%,rgba(26,19,13,0.9) 100%)"></div>
+        <div style="position:relative;width:100%;margin:0 auto;display:flex;flex-direction:column;align-items:center">
+          <h2 style="font-family:'Open Sans',sans-serif;font-weight:600;font-size:clamp(40px,5vw,108px);line-height:1;letter-spacing:-0.05em;margin:0 0 18px;text-align:center;text-wrap:balance">Your whole health. Read in context.</h2>
+          <p style="font-size:17px;line-height:1.6;color:#E1D6C6;margin:0 0 34px;max-width:36em;text-align:center;text-wrap:pretty">Every visit, measure and conversation in one Health Memory, so your THERAPY team sees the full picture, not one session at a time.</p>
+          <div role="tablist" style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:6px;border-radius:999px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);margin-bottom:clamp(40px,6vw,64px)">
+            <sc-for list="{{ appTabs }}" as="tab" hint-placeholder-count="3">
+              <button type="button" role="tab" aria-selected="{{ tab.active }}" onClick="{{ tab.pick }}" style="position:relative;overflow:hidden;min-height:44px;padding:0 22px;border-radius:999px;border:0;background:{{ tab.bg }};color:{{ tab.color }};font-size:14.5px;font-weight:600;cursor:pointer;transition:background .25s,color .25s">
+                {{ tab.kicker }}
+                <span style="position:absolute;left:18px;right:18px;bottom:6px;height:2px;border-radius:2px;background:rgba(31,26,21,0.12)"><span style="display:block;height:100%;width:{{ tab.progress }};background:#A87A42;border-radius:2px;transition:width 1s linear"></span></span>
+              </button>
+            </sc-for>
+          </div>
+          <div style="width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));align-items:center;gap:clamp(24px,5vw,120px)">
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:18px">
+              <div style="max-width:clamp(300px,22vw,460px);align-self:flex-end;text-align:right">
+                <div style="font-size:12px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#E3B98C;margin-bottom:8px">{{ appTab.kicker }}</div>
+                <div style="font-size:clamp(24px,2.2vw,44px);font-weight:600;letter-spacing:-0.03em;line-height:1.1;margin-bottom:10px">{{ appTab.title }}</div>
+                <div style="font-size:15px;line-height:1.6;color:#E1D6C6">{{ appTab.body }}</div>
+              </div>
+              <sc-for list="{{ appCardsL }}" as="c" hint-placeholder-count="2">
+                <div style="background:rgba(255,255,255,0.96);border-radius:20px;padding:16px 18px;box-shadow:0 30px 60px -24px rgba(0,0,0,0.55);display:flex;gap:14px;align-items:flex-start;max-width:clamp(280px,20vw,420px);width:100%">
+                  <span style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:12px;background:#F3E6D4;color:#7C5B38;font-size:15px;font-weight:700">{{ c.icon }}</span>
+                  <span style="display:flex;flex-direction:column;gap:3px;min-width:0"><span style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#7A6B5C">{{ c.kicker }}</span><span style="font-size:15px;font-weight:600;line-height:1.35;color:#1F1A15">{{ c.text }}</span></span>
+                </div>
+              </sc-for>
+            </div>
+            <div style="display:flex;justify-content:center">
+              <sc-if value="{{ appIsMemory }}" hint-placeholder-val="{{ true }}">
+                <div style="position:relative;width:min(clamp(300px,21vw,460px),100%);aspect-ratio:300/610;border-radius:52px;background:linear-gradient(145deg,#EADBC3 0%,#B89A74 40%,#7E6448 100%);padding:9px;box-shadow:0 60px 120px -40px rgba(0,0,0,0.7),inset 0 0 0 1px rgba(255,255,255,0.35)"><div style="position:relative;height:100%;border-radius:43px;border:4px solid #0E0A07;background:radial-gradient(ellipse at 50% 0%,#2B2219 0%,#14100C 60%);overflow:hidden;display:flex;flex-direction:column"><div style="display:flex;justify-content:space-between;align-items:center;padding:14px 24px 6px;font-size:12px;font-weight:700;color:#F2ECE3"><span>9:41</span><span style="width:84px;height:24px;border-radius:999px;background:#0E0A07"></span><span>●●●</span></div><div style="text-align:center;padding:6px 0 10px;border-bottom:1px solid rgba(255,255,255,0.08);font-size:17px;color:#E3B98C;line-height:1"><span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;color:#E8C9A6">My</span> <span style="font-family:'Marcellus',serif;letter-spacing:0.16em">THERAPY</span><span style="font-size:8px;vertical-align:8px">™</span></div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px 0"><span style="font-size:12px;color:#BFB3A2">Today · synced from your wearable</span><span style="font-size:9px;font-weight:700;letter-spacing:0.12em;color:#E3B98C;border:1px solid rgba(227,185,140,0.4);border-radius:4px;padding:2px 6px">EXAMPLE</span></div>
+                  <div style="display:flex;justify-content:space-around;padding:14px 10px 0">
+                    <sc-for list="{{ scores }}" as="sc" hint-placeholder-count="3">
+                      <button type="button" onClick="{{ sc.pick }}" style="display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:0;padding:4px;cursor:pointer;opacity:{{ sc.opacity }};transition:opacity .2s">
+                        <div style="position:relative;width:70px;height:70px;border-radius:999px;background:conic-gradient({{ sc.color }} 0 {{ sc.pct }},rgba(255,255,255,0.09) {{ sc.pct }} 100%);display:flex;align-items:center;justify-content:center;transition:background .3s"><div style="width:58px;height:58px;border-radius:999px;background:#17120D;display:flex;flex-direction:column;align-items:center;justify-content:center"><span style="font-size:19px;font-weight:600;letter-spacing:-0.03em;color:#F7EFE2;line-height:1">{{ sc.value }}</span></div></div>
+                        <span style="font-size:11px;font-weight:600;color:#E1D6C6">{{ sc.label }}</span>
+                      </button>
+                    </sc-for>
+                  </div>
+                  <div style="margin:12px 14px 0;padding:14px;border-radius:18px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.07)">
+                    <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:4px"><span style="font-size:15px;font-weight:600;color:#F7EFE2">{{ score.label }}</span><span style="font-size:12px;font-weight:700;color:{{ score.color }}">{{ score.word }}</span></div>
+                    <div style="font-size:11.5px;line-height:1.45;color:#BFB3A2;margin-bottom:12px">{{ score.note }}</div>
+                    <div style="display:flex;flex-direction:column;gap:10px">
+                      <sc-for list="{{ score.contrib }}" as="cb" hint-placeholder-count="4">
+                        <div style="display:flex;flex-direction:column;gap:5px">
+                          <div style="display:flex;justify-content:space-between;font-size:11.5px"><span style="color:#E1D6C6">{{ cb.name }}</span><span style="font-weight:600;color:#F7EFE2">{{ cb.val }}</span></div>
+                          <div style="height:4px;border-radius:999px;background:rgba(255,255,255,0.09);overflow:hidden"><div style="height:100%;width:{{ cb.pct }};border-radius:999px;background:{{ score.color }};transition:width .4s ease"></div></div>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </div>
+                  <div style="display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 0 0;font-size:11px;color:#BFB3A2"><span style="display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:999px;border:1.3px solid #E3B98C;font-size:8px;color:#E3B98C">✓</span>Reviewed by your care team</div>
+                  <div style="margin-top:auto;padding:10px 14px 18px"><button type="button" onClick="{{ nextStep }}" style="width:100%;min-height:44px;border-radius:14px;border:0;background:#F2E6D3;color:#1F1A15;font-size:13.5px;font-weight:600;cursor:pointer">See my next step</button></div>
+                </div></div>
+              </sc-if>
+              <sc-if value="{{ appIsKit }}" hint-placeholder-val="{{ false }}">
+                <div style="position:relative;width:min(clamp(300px,21vw,460px),100%);aspect-ratio:300/610;border-radius:52px;background:linear-gradient(145deg,#EADBC3 0%,#B89A74 40%,#7E6448 100%);padding:9px;box-shadow:0 60px 120px -40px rgba(0,0,0,0.7),inset 0 0 0 1px rgba(255,255,255,0.35)"><div style="position:relative;height:100%;border-radius:43px;border:4px solid #0E0A07;background:#F8F3EC;overflow:hidden;display:flex;flex-direction:column"><div style="display:flex;justify-content:space-between;align-items:center;padding:14px 24px 6px;font-size:12px;font-weight:700;color:#1F1A15"><span>9:41</span><span style="width:84px;height:24px;border-radius:999px;background:#0E0A07"></span><span>●●●</span></div><div style="text-align:center;padding:6px 0 10px;border-bottom:1px solid rgba(124,91,56,0.14);font-size:17px;color:#A87A42;line-height:1"><span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;color:#7C5B38">My</span> <span style="font-family:'Marcellus',serif;letter-spacing:0.16em">THERAPY</span><span style="font-size:8px;vertical-align:8px">™</span></div>
+                  <div style="padding:14px 16px 0"><div style="font-size:21px;font-weight:600;letter-spacing:-0.02em;color:#1F1A15">Collection guide</div></div>
+                  <div style="position:relative;margin:10px 14px 0;aspect-ratio:16/11;border-radius:16px;overflow:hidden;background:#D9CDB8 url('uploads/THERAPY_HRV%20Testing_01.jpg') center/cover no-repeat">
+                    <span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:999px;background:rgba(31,26,21,0.55);border:2px solid #FFFFFF;color:#FFFFFF;font-size:16px">▶</span>
+                    <span style="position:absolute;left:10px;bottom:10px;font-size:10.5px;font-weight:600;color:#1F1A15;background:#F8F3EC;border-radius:6px;padding:3px 8px">Approved video</span>
+                  </div>
+                  <div style="position:relative;margin:14px 22px 0;display:flex;justify-content:space-between">
+                    <span style="position:absolute;left:8px;right:8px;top:7px;height:1.5px;background:rgba(124,91,56,0.3)"></span>
+                    <sc-for list="{{ kitSteps }}" as="ks" hint-placeholder-count="3">
+                      <button type="button" onClick="{{ ks.pick }}" style="position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:0;padding:0;cursor:pointer"><span style="width:15px;height:15px;border-radius:999px;border:1.5px solid #7C5B38;background:{{ ks.fill }}"></span><span style="font-size:11px;font-weight:{{ ks.weight }};color:#1F1A15">{{ ks.label }}</span></button>
+                    </sc-for>
+                  </div>
+                  <div style="margin:10px 16px 0;font-size:12px;line-height:1.45;color:#5F5347;min-height:34px">{{ kitStepText }}</div>
+                  <div style="padding:10px 14px 0;display:flex;flex-direction:column;gap:7px">
+                    <span style="display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;border-radius:12px;background:#2A211A;color:#FFFFFF;font-size:13px;font-weight:600">▶ Watch the guide</span>
+                    <button type="button" onClick="{{ askQuestion }}" style="min-height:40px;border-radius:12px;border:1px solid rgba(31,26,21,0.3);background:#FFFFFF;color:#1F1A15;font-size:13px;font-weight:600;cursor:pointer">Ask a question</button>
+                  </div>
+                  <div style="margin-top:auto;padding:8px 0 16px;text-align:center;display:flex;flex-direction:column;gap:4px"><span style="font-size:10.5px;color:#5F5347">Help from approved instructions</span><span style="font-size:12px;font-weight:600;color:#A87A42;text-decoration:underline;text-underline-offset:3px">Speak to our team</span></div>
+                </div></div>
+              </sc-if>
+              <sc-if value="{{ appIsDiag }}" hint-placeholder-val="{{ false }}">
+                <div style="position:relative;width:min(clamp(300px,21vw,460px),100%);aspect-ratio:300/610;border-radius:52px;background:linear-gradient(145deg,#EADBC3 0%,#B89A74 40%,#7E6448 100%);padding:9px;box-shadow:0 60px 120px -40px rgba(0,0,0,0.7),inset 0 0 0 1px rgba(255,255,255,0.35)"><div style="position:relative;height:100%;border-radius:43px;border:4px solid #0E0A07;background:#F8F3EC;overflow:hidden;display:flex;flex-direction:column"><div style="display:flex;justify-content:space-between;align-items:center;padding:14px 24px 6px;font-size:12px;font-weight:700;color:#1F1A15"><span>9:41</span><span style="width:84px;height:24px;border-radius:999px;background:#0E0A07"></span><span>●●●</span></div><div style="text-align:center;padding:6px 0 10px;border-bottom:1px solid rgba(124,91,56,0.14);font-size:17px;color:#A87A42;line-height:1"><span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;color:#7C5B38">My</span> <span style="font-family:'Marcellus',serif;letter-spacing:0.16em">THERAPY</span><span style="font-size:8px;vertical-align:8px">™</span></div>
+                  <div style="padding:10px 18px 0;display:flex;justify-content:space-between;align-items:flex-end"><div><div style="font-size:12px;color:#7A6B5C">Reviewed with your nurse</div><div style="font-size:21px;font-weight:700;letter-spacing:-0.03em;color:#1F1A15;margin-top:2px">Diagnostics</div></div><span style="font-size:11px;font-weight:700;color:#3F6B3A;background:#E6EFE3;border-radius:999px;padding:4px 10px">{{ diagInRange }} in range</span></div>
+                  <div style="margin:12px 14px 0;background:#FFFFFF;border-radius:18px;padding:14px;border:1px solid rgba(31,26,21,0.06);display:flex;align-items:center;gap:14px">
+                    <div style="flex:none;position:relative;width:84px;height:84px;border-radius:999px;background:conic-gradient(#A87A42 0 {{ diag.ring }},#F1ECE5 {{ diag.ring }} 100%);display:flex;align-items:center;justify-content:center"><div style="width:66px;height:66px;border-radius:999px;background:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center"><span style="font-size:20px;font-weight:700;letter-spacing:-0.03em;color:#1F1A15;line-height:1">{{ diag.value }}</span><span style="font-size:9.5px;font-weight:600;color:#7A6B5C;margin-top:2px">{{ diag.unit }}</span></div></div>
+                    <div style="min-width:0;display:flex;flex-direction:column;gap:4px"><span style="font-size:14px;font-weight:700;color:#1F1A15">{{ diag.name }}</span><span style="font-size:11.5px;line-height:1.45;color:#5F5347">{{ diag.detail }}</span><span style="align-self:flex-start;font-size:10.5px;font-weight:700;color:{{ diag.chipC }};background:{{ diag.chipBg }};border-radius:999px;padding:3px 9px">{{ diag.status }}</span></div>
+                  </div>
+                  <div style="margin:10px 14px 0;background:#FFFFFF;border-radius:16px;padding:2px 12px;border:1px solid rgba(31,26,21,0.06);display:flex;flex-direction:column">
+                    <sc-for list="{{ diagList }}" as="d" hint-placeholder-count="5">
+                      <button type="button" onClick="{{ d.pick }}" style="display:flex;align-items:center;gap:10px;padding:7px 4px;margin:0 -4px;border:0;border-bottom:1px solid rgba(31,26,21,0.06);border-radius:8px;background:{{ d.bg }};text-align:left;cursor:pointer">
+                        <span style="flex:none;width:8px;height:8px;border-radius:999px;background:{{ d.dot }}"></span>
+                        <span style="flex:1;min-width:0;display:flex;flex-direction:column"><span style="font-size:12.5px;font-weight:600;color:#1F1A15">{{ d.name }}</span><span style="font-size:10.5px;color:#7A6B5C">{{ d.when }}</span></span>
+                        <span style="font-size:12.5px;font-weight:700;color:#1F1A15">{{ d.short }}</span>
+                      </button>
+                    </sc-for>
+                  </div>
+                  <div style="font-size:10.5px;color:#9A8C7C;padding:8px 18px 0">Tap a test · Testing depends on your clinical needs</div>
+                  <div style="margin-top:auto;display:flex;justify-content:space-around;padding:12px 10px 18px;border-top:1px solid rgba(31,26,21,0.06);font-size:10.5px;font-weight:600;color:#7A6B5C"><span>Memory</span><span style="color:#1F1A15">Tests</span><span>Plan</span><span>Team</span></div>
+                </div></div>
+              </sc-if>
+              <sc-if value="{{ appIsPlan }}" hint-placeholder-val="{{ false }}">
+                <div style="position:relative;width:min(clamp(300px,21vw,460px),100%);aspect-ratio:300/610;border-radius:52px;background:linear-gradient(145deg,#EADBC3 0%,#B89A74 40%,#7E6448 100%);padding:9px;box-shadow:0 60px 120px -40px rgba(0,0,0,0.7),inset 0 0 0 1px rgba(255,255,255,0.35)"><div style="position:relative;height:100%;border-radius:43px;border:4px solid #0E0A07;background:#F8F3EC;overflow:hidden;display:flex;flex-direction:column"><div style="display:flex;justify-content:space-between;align-items:center;padding:14px 24px 6px;font-size:12px;font-weight:700;color:#1F1A15"><span>9:41</span><span style="width:84px;height:24px;border-radius:999px;background:#0E0A07"></span><span>●●●</span></div><div style="text-align:center;padding:6px 0 10px;border-bottom:1px solid rgba(124,91,56,0.14);font-size:17px;color:#A87A42;line-height:1"><span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;color:#7C5B38">My</span> <span style="font-family:'Marcellus',serif;letter-spacing:0.16em">THERAPY</span><span style="font-size:8px;vertical-align:8px">™</span></div>
+                  <div style="padding:10px 18px 0"><div style="font-size:12px;color:#7A6B5C">Set with your nurse</div><div style="font-size:21px;font-weight:700;letter-spacing:-0.03em;color:#1F1A15;margin-top:2px">Your plan</div></div>
+                  <div style="margin:14px 14px 0;background:#FFFFFF;border-radius:16px;padding:14px;border:1px solid rgba(31,26,21,0.06)">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="font-size:14px;font-weight:700;color:#1F1A15">Wind down before bed</span><span style="font-size:11px;font-weight:700;color:#7C5B38;background:#F3E6D4;border-radius:999px;padding:3px 9px">{{ planDone }} of {{ planTotal }} done</span></div>
+                    <div style="height:6px;border-radius:999px;background:#F1ECE5;overflow:hidden"><div style="width:{{ planPct }};height:100%;background:#A87A42;transition:width .3s ease"></div></div>
+                  </div>
+                  <div style="margin:10px 14px 0;background:#FFFFFF;border-radius:16px;padding:4px 14px;border:1px solid rgba(31,26,21,0.06);display:flex;flex-direction:column">
+                    <sc-for list="{{ planItems }}" as="pi" hint-placeholder-count="4">
+                      <button type="button" onClick="{{ pi.toggle }}" style="display:flex;align-items:center;gap:10px;padding:10px 0;border:0;border-bottom:1px solid rgba(31,26,21,0.06);background:none;text-align:left;cursor:pointer">
+                        <span style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:999px;border:1.5px solid {{ pi.ring }};background:{{ pi.fill }};color:#FFFFFF;font-size:11px">{{ pi.tick }}</span>
+                        <span style="flex:1;font-size:13px;font-weight:600;color:#1F1A15">{{ pi.name }}</span>
+                        <span style="font-size:11.5px;color:#7A6B5C">{{ pi.when }}</span>
+                      </button>
+                    </sc-for>
+                  </div>
+                  <div style="font-size:11px;color:#9A8C7C;padding:8px 18px 0">Tap to tick off</div>
+                  <div style="margin-top:auto;display:flex;justify-content:space-around;padding:12px 10px 18px;border-top:1px solid rgba(31,26,21,0.06);font-size:10.5px;font-weight:600;color:#7A6B5C"><span style="color:#7A6B5C">Memory</span><span style="color:#1F1A15">Plan</span><span style="color:#7A6B5C">Book</span><span style="color:#7A6B5C">Team</span></div>
+                </div></div>
+              </sc-if>
+              <sc-if value="{{ appIsTeam }}" hint-placeholder-val="{{ false }}">
+                <div style="position:relative;width:min(clamp(300px,21vw,460px),100%);aspect-ratio:300/610;border-radius:52px;background:linear-gradient(145deg,#EADBC3 0%,#B89A74 40%,#7E6448 100%);padding:9px;box-shadow:0 60px 120px -40px rgba(0,0,0,0.7),inset 0 0 0 1px rgba(255,255,255,0.35)"><div style="position:relative;height:100%;border-radius:43px;border:4px solid #0E0A07;background:#F8F3EC;overflow:hidden;display:flex;flex-direction:column"><div style="display:flex;justify-content:space-between;align-items:center;padding:14px 24px 6px;font-size:12px;font-weight:700;color:#1F1A15"><span>9:41</span><span style="width:84px;height:24px;border-radius:999px;background:#0E0A07"></span><span>●●●</span></div><div style="text-align:center;padding:6px 0 10px;border-bottom:1px solid rgba(124,91,56,0.14);font-size:17px;color:#A87A42;line-height:1"><span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;color:#7C5B38">My</span> <span style="font-family:'Marcellus',serif;letter-spacing:0.16em">THERAPY</span><span style="font-size:8px;vertical-align:8px">™</span></div>
+                  <div style="padding:10px 18px 12px;border-bottom:1px solid rgba(31,26,21,0.06)"><div style="font-size:21px;font-weight:700;letter-spacing:-0.03em;color:#1F1A15">Your team</div><div style="font-size:12px;color:#7A6B5C;margin-top:2px">Nurse · Psychologist · Physio · Myo · Breathwork</div></div>
+                  <div style="flex:1;padding:14px;display:flex;flex-direction:column;gap:10px">
+                    <div style="align-self:flex-end;max-width:82%;background:#1F1A15;color:#FFFFFF;font-size:13px;line-height:1.45;padding:10px 13px;border-radius:16px 16px 4px 16px">My sleep has been patchy since starting night shifts. Should my plan change?</div>
+                    <div style="align-self:flex-start;max-width:86%;background:#FFFFFF;border:1px solid rgba(31,26,21,0.06);color:#1F1A15;font-size:13px;line-height:1.45;padding:10px 13px;border-radius:16px 16px 16px 4px"><div style="font-size:11px;font-weight:700;color:#A87A42;margin-bottom:4px">Nurse · THERAPY</div>Thanks for letting us know. Would a short check-in on Thursday suit?</div>
+                    <sc-if value="{{ teamLater }}" hint-placeholder-val="{{ false }}">
+                      <div style="display:flex;flex-direction:column;gap:10px">
+                        <div style="align-self:flex-end;max-width:82%;background:#1F1A15;color:#FFFFFF;font-size:13px;line-height:1.45;padding:10px 13px;border-radius:16px 16px 4px 16px">Thursday's tricky. Could we do another day?</div>
+                        <div style="align-self:flex-start;max-width:86%;background:#FFFFFF;border:1px solid rgba(31,26,21,0.06);color:#1F1A15;font-size:13px;line-height:1.45;padding:10px 13px;border-radius:16px 16px 16px 4px"><div style="font-size:11px;font-weight:700;color:#A87A42;margin-bottom:4px">Nurse · THERAPY</div>No problem. Which day suits you best?</div>
+                      </div>
+                    </sc-if>
+                    <sc-if value="{{ teamBooked }}" hint-placeholder-val="{{ false }}">
+                      <div style="display:flex;flex-direction:column;gap:10px">
+                        <div style="align-self:flex-end;max-width:82%;background:#1F1A15;color:#FFFFFF;font-size:13px;line-height:1.45;padding:10px 13px;border-radius:16px 16px 4px 16px">Yes please, thank you.</div>
+                        <div style="align-self:flex-start;display:flex;align-items:center;gap:8px;background:#F3E6D4;border-radius:12px;padding:8px 11px;font-size:12px;font-weight:600;color:#4E361F">✓ Check-in booked · Thu 10:15am</div>
+                      </div>
+                    </sc-if>
+                  </div>
+                  <sc-if value="{{ teamNotBooked }}" hint-placeholder-val="{{ true }}">
+                    <div style="display:flex;gap:8px;padding:0 14px 10px">
+                      <button type="button" onClick="{{ bookTeam }}" style="flex:1;min-height:40px;border-radius:999px;border:0;background:#1F1A15;color:#FFFFFF;font-size:12.5px;font-weight:600;cursor:pointer">Yes, book Thursday</button>
+                      <button type="button" onClick="{{ laterTeam }}" style="flex:1;min-height:40px;border-radius:999px;border:1px solid rgba(31,26,21,0.16);background:#FFFFFF;color:#1F1A15;font-size:12.5px;font-weight:600;cursor:pointer">Another time</button>
+                    </div>
+                  </sc-if>
+                  <div style="margin:0 12px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#FFFFFF;border:1px solid rgba(31,26,21,0.1);border-radius:999px;padding:10px 14px;font-size:12.5px;color:#9A8C7C">Message your team…<span style="width:26px;height:26px;border-radius:999px;background:#1F1A15;color:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;font-size:12px">↑</span></div>
+                </div></div>
+              </sc-if>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:flex-start;gap:18px">
+              <sc-for list="{{ appCardsR }}" as="c" hint-placeholder-count="2">
+                <div style="background:rgba(255,255,255,0.96);border-radius:20px;padding:16px 18px;box-shadow:0 30px 60px -24px rgba(0,0,0,0.55);display:flex;gap:14px;align-items:flex-start;max-width:clamp(280px,20vw,420px);width:100%">
+                  <span style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:12px;background:#F3E6D4;color:#7C5B38;font-size:15px;font-weight:700">{{ c.icon }}</span>
+                  <span style="display:flex;flex-direction:column;gap:3px;min-width:0"><span style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#7A6B5C">{{ c.kicker }}</span><span style="font-size:15px;font-weight:600;line-height:1.35;color:#1F1A15">{{ c.text }}</span></span>
+                </div>
+              </sc-for>
+              <a href="#reasons" style="display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;border-radius:999px;background:#F7EFE2;color:#1F1A15;font-size:15px;font-weight:600;margin-top:6px" style-hover="background:#FFFFFF;color:#1F1A15">Find your starting point</a>
+            </div>
+          </div>
+          <p style="font-size:12px;color:#BFB3A2;margin:clamp(32px,5vw,56px) 0 0;text-align:center">Illustrative example of the THERAPY member platform. Names and figures are not real.</p>
+        </div>
+      </section>
+      <section id="reasons" data-screen-label="01 Reason" style="max-width:min(1640px,100%);margin:0 auto;scroll-margin-top:90px">
+        <div style="text-align:center;max-width:620px;margin:0 auto clamp(32px,5vw,48px)">
+          <p style="font-size:12px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:#A87A42;margin:0 0 14px">Start here</p>
+          <h1 style="font-family:'Open Sans',sans-serif;font-weight:600;font-size:clamp(38px,5.4vw,58px);line-height:1.04;letter-spacing:-0.035em;margin:0 0 14px;text-wrap:balance">What brings you to THERAPY?</h1>
+          <p style="font-size:16px;line-height:1.6;color:#6B5D50;margin:0">Choose the one that fits best. You can change it later.</p>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(16px,1.4vw,28px)">
+          <sc-for list="{{ reasons }}" as="r" hint-placeholder-count="8">
+            <button type="button" onClick="{{ r.pick }}" style="display:flex;flex-direction:column;gap:14px;text-align:left;padding:8px 8px 18px;border-radius:24px;border:1px solid rgba(49,38,29,0.07);background:#F6F3EF;cursor:pointer;box-shadow:0 1px 2px rgba(49,38,29,0.04);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease" style-hover="transform:translateY(-3px);box-shadow:0 16px 34px -14px rgba(49,38,29,0.28);border-color:rgba(168,122,66,0.45)">
+              <span style="display:block;width:100%;aspect-ratio:4/3;border-radius:16px;background:#E7DECC center/cover no-repeat;background-image:url('{{ r.img }}')"></span>
+              <span style="display:flex;flex-direction:column;gap:4px;padding:0 10px">
+                <span style="font-size:17px;font-weight:600;line-height:1.3;color:#31261D">{{ r.label }}</span>
+                <span style="font-size:14px;line-height:1.45;color:#6B5D50">{{ r.line }}</span>
+              </span>
+            </button>
+          </sc-for>
+        </div>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{ isFirst }}" hint-placeholder-val="{{ false }}">
+      <section data-screen-label="02 First step" style="max-width:600px;margin:0 auto">
+        <div style="text-align:center;margin-bottom:36px">
+          <p style="font-size:12px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:#A87A42;margin:0 0 14px">{{ reason.label }}</p>
+          <h1 style="font-family:'Open Sans',sans-serif;font-weight:600;font-size:clamp(38px,5.4vw,56px);line-height:1.04;letter-spacing:-0.035em;margin:0;text-wrap:balance">How would you like to begin?</h1>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <sc-for list="{{ prefs }}" as="p" hint-placeholder-count="3">
+            <button type="button" onClick="{{ p.pick }}" style="display:flex;align-items:center;justify-content:space-between;gap:20px;text-align:left;min-height:84px;padding:20px 24px;border-radius:18px;border:1px solid rgba(49,38,29,0.1);background:#FFFFFF;cursor:pointer;transition:border-color .2s,box-shadow .2s" style-hover="border-color:#A87A42;box-shadow:0 12px 28px -16px rgba(49,38,29,0.3)">
+              <span style="display:flex;flex-direction:column;gap:4px">
+                <span style="font-size:17px;font-weight:600;color:#31261D">{{ p.label }}</span>
+                <span style="font-size:14px;line-height:1.5;color:#6B5D50">{{ p.line }}</span>
+              </span>
+              <span style="flex:none;width:24px;height:24px;border-radius:999px;border:1.5px solid rgba(49,38,29,0.25)"></span>
+            </button>
+          </sc-for>
+        </div>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{ isResult }}" hint-placeholder-val="{{ false }}">
+      <section data-screen-label="03 Starting point" style="max-width:1000px;margin:0 auto">
+        <div style="text-align:center;max-width:640px;margin:0 auto 40px">
+          <p style="font-size:12px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:#A87A42;margin:0 0 14px">Your starting point</p>
+          <h1 style="font-family:'Open Sans',sans-serif;font-weight:600;font-size:clamp(38px,5.4vw,56px);line-height:1.04;letter-spacing:-0.035em;margin:0 0 16px;text-wrap:balance">{{ reason.title }}</h1>
+          <p style="font-size:16px;line-height:1.65;color:#5F5347;margin:0;text-wrap:pretty">{{ reason.intro }}</p>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+          <sc-if value="{{ showProfile }}" hint-placeholder-val="{{ true }}">
+            <div style="flex:1 1 280px;min-width:0;background:#FFFFFF;border-radius:24px;border:1px solid rgba(49,38,29,0.08);overflow:hidden">
+              <div style="aspect-ratio:16/9;background:#E7DECC center/cover no-repeat;background-image:url('{{ reason.img }}')"></div>
+              <div style="padding:22px 24px 26px;display:flex;flex-direction:column;gap:18px">
+                <div style="font-size:11px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#7A6B5C">Your profile</div>
+                <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;color:#7A6B5C">Here for</span><span style="align-self:flex-start;font-size:14px;font-weight:600;color:#4E361F;background:#F3E6D4;border-radius:999px;padding:7px 14px">{{ reason.label }}</span></div>
+                <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;color:#7A6B5C">First step</span><span style="font-size:16px;font-weight:600">{{ pref.label }}</span></div>
+                <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;color:#7A6B5C">Where</span><span style="font-size:16px;font-weight:600">THERAPY™ Eltham</span><span style="font-size:13px;color:#7A6B5C">1445 Main Road, Eltham VIC</span></div>
+              </div>
+            </div>
+          </sc-if>
+          <div style="flex:2 1 420px;min-width:0;background:#FFFFFF;border-radius:24px;border:1px solid rgba(49,38,29,0.08);padding:22px 24px 10px">
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#7A6B5C;margin-bottom:4px">Good places to start</div>
+            <p style="font-size:14px;color:#6B5D50;margin:0 0 10px">Tap one to see why it's included.</p>
+            <div style="display:flex;flex-direction:column">
+              <sc-for list="{{ services }}" as="s" hint-placeholder-count="3">
+                <div style="border-top:1px solid rgba(49,38,29,0.08)">
+                  <button type="button" onClick="{{ s.toggle }}" aria-expanded="{{ s.open }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:14px 0;background:none;border:0;text-align:left;cursor:pointer">
+                    <span style="display:flex;align-items:center;gap:12px"><span style="width:8px;height:8px;border-radius:999px;background:#A87A42;flex:none"></span><span style="font-size:17px;font-weight:600;color:#31261D">{{ s.name }}</span></span>
+                    <span style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:999px;background:#F6F2EC;font-size:16px;color:#7C5B38">{{ s.icon }}</span>
+                  </button>
+                  <sc-if value="{{ s.open }}" hint-placeholder-val="{{ false }}">
+                    <div style="padding:0 0 18px 20px;display:flex;flex-direction:column;gap:10px;align-items:flex-start">
+                      <p style="font-size:15px;line-height:1.6;color:#5F5347;margin:0;max-width:36em">{{ s.why }}</p>
+                      <a href="{{ s.href }}" style="font-size:14px;font-weight:600;color:#7C5B38;text-decoration:underline;text-underline-offset:4px">Read more</a>
+                    </div>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:36px">
+          <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px">
+            <a href="{{ cta.primaryHref }}" target="{{ cta.primaryTarget }}" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 34px;border-radius:999px;background:#31261D;color:#F7EFE2;font-size:15px;font-weight:600" style-hover="background:#4E361F;color:#FFFFFF">{{ cta.primaryLabel }}</a>
+            <a href="{{ cta.secondaryHref }}" target="{{ cta.secondaryTarget }}" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border-radius:999px;border:1px solid rgba(49,38,29,0.22);background:#FFFFFF;color:#31261D;font-size:15px;font-weight:600" style-hover="border-color:#A87A42;color:#31261D">{{ cta.secondaryLabel }}</a>
+          </div>
+          <p style="font-size:14px;color:#6B5D50;margin:0">Prefer to call? <a href="tel:0456582489" style="font-weight:600">0456 582 489</a></p>
+        </div>
+
+        <sc-if value="{{ showCrisis }}" hint-placeholder-val="{{ false }}">
+          <p style="max-width:640px;margin:28px auto 0;font-size:14px;line-height:1.6;color:#31261D;text-align:center;padding:14px 18px;border-radius:14px;background:#EFE5D6">If you need support right now, call Lifeline on <a href="tel:131114" style="font-weight:700">13 11 14</a>, or <a href="tel:000" style="font-weight:700">000</a> in an emergency.</p>
+        </sc-if>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:40px;text-align:center">
+          <p style="font-size:13px;line-height:1.6;color:#7A6B5C;margin:0;max-width:40em">This guide helps you find your way around THERAPY. It isn't a clinical assessment, and our team will always check what's suitable for you.</p>
+          <button type="button" onClick="{{ restart }}" style="background:none;border:0;padding:6px;font-size:14px;font-weight:600;color:#7C5B38;cursor:pointer;text-decoration:underline;text-underline-offset:4px">Start again</button>
+        </div>
+      </section>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;previewStep&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;reason&quot;,&quot;first&quot;,&quot;result&quot;],&quot;default&quot;:&quot;reason&quot;,&quot;tsType&quot;:&quot;'reason'|'first'|'result'&quot;,&quot;section&quot;:&quot;Preview&quot;},&quot;previewReason&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;notme&quot;,&quot;sleep&quot;,&quot;stress&quot;,&quot;women&quot;,&quot;recovery&quot;,&quot;move&quot;,&quot;tired&quot;,&quot;group&quot;],&quot;default&quot;:&quot;notme&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Preview&quot;},&quot;showProfile&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+const BOOK = 'https://momence.com/appointments/appointment-reservation/143784';
+const STUDIO_BOOK = 'https://momence.com/u/therapy-JtQjAN';
+const S = {
+  nurse: { name: 'Nurse consultation', href: 'nurses.html#consultation' },
+  psych: { name: 'Psychology', href: 'allied-health.html' },
+  neuro: { name: 'NeuroSuite', href: 'services.html' },
+  women: { name: 'Sleep, hormones & women’s health', href: 'expertise-sleep-hormones-womens-health.html' },
+  recovery: { name: 'Recovery experiences', href: 'services.html' },
+  members: { name: 'Memberships', href: 'memberships.html' },
+  studio: { name: 'THERAPY Studio', href: 'studio.html' },
+  events: { name: 'Events & functions', href: 'events.html' },
+  nourish: { name: 'Nourish', href: 'menu.html' },
+  gifts: { name: 'Gift vouchers', href: 'gift-vouchers.html' },
+  breath: { name: '9D Breathwork', href: 'events.html' },
+  myo: { name: 'Myotherapy', href: 'allied-health.html#myotherapy' },
+  physio: { name: 'Physiotherapy', href: 'allied-health.html' },
+  exhaustion: { name: 'The Exhaustion Assessment', href: 'nurses.html#consultation' }
+};
+const svc = (k, why) => Object.assign({}, S[k], { why });
+const U = 'uploads/';
+const REASONS = [
+  { id: 'notme', img: U + 'Restore-single-woman.png', label: 'I don’t feel like myself', line: 'Something’s off and I’m not sure where to start.', crisis: true,
+    title: 'Start with a conversation.', intro: 'When it’s hard to name what’s changed, talking it through is the simplest first step. Our team can help you work out where to begin.',
+    services: [svc('nurse', 'A registered nurse talks through what’s changed, your history and your goals, and helps you find a sensible next step.'), svc('psych', 'If mood, stress or worry is part of the picture, our psychologists offer one-to-one support.'), svc('neuro', 'A quiet, guided session many people use as a gentle way to slow down.')] },
+  { id: 'sleep', img: U + 'web-relaxation-area-01.jpg', label: 'Sleep', line: 'Trouble falling asleep, staying asleep or waking rested.',
+    title: 'Let’s look at your sleep.', intro: 'Sleep is shaped by many things — stress, routine, hormones and health. We’ll help you find the right place to begin.',
+    services: [svc('women', 'Our sleep and hormone pathway, bringing clinical, movement and recovery support together.'), svc('nurse', 'A nurse talks through your sleep, history and routine, and whether a referral or further review would help.'), svc('neuro', 'A calm, guided wind-down session you can add to your week.')] },
+  { id: 'stress', img: U + 'web-THERAPY_PshycologyRoom.jpg', label: 'Stress & mental health', line: 'Feeling stretched, anxious or low.', crisis: true,
+    title: 'Support that starts with you.', intro: 'Mental health sits at the centre of THERAPY. Begin with a conversation, a session with a psychologist, or simply time to pause.',
+    services: [svc('psych', 'One-to-one sessions with our psychologists in Eltham.'), svc('neuro', 'A guided session set aside for rest and quiet.'), svc('breath', 'Regular group breathwork sessions, a guided and social way to begin.')] },
+  { id: 'women', img: U + 'Two women in a restorative studio.png', label: 'Perimenopause / women’s health', line: 'Changes to sleep, mood, energy or your cycle.', crisis: true,
+    title: 'Care that connects the dots.', intro: 'Sleep, mood, hormones and physical wellbeing can all change through perimenopause and menopause. We bring clinical care, sleep support and movement together in one place.',
+    services: [svc('women', 'Our women’s health pathway: what’s offered and who delivers it.'), svc('nurse', 'A conversation about what’s changed, with clinical referral where appropriate.'), svc('psych', 'Support for mood and wellbeing alongside physical changes.')] },
+  { id: 'recovery', img: U + 'tile-ice.jpg', label: 'Recovery', line: 'Sore, run down or training hard.',
+    title: 'Make time to recover.', intro: 'Sauna, cold immersion, cryotherapy and more under one roof. Our team will guide you and check suitability before your first session.',
+    services: [svc('recovery', 'See the full range of recovery experiences and how a visit works.'), svc('myo', 'Hands-on assessment and treatment for pain, tightness and restricted movement.'), svc('physio', 'Assessment and a movement plan for injury, rehab and getting back to training.')] },
+  { id: 'move', img: U + 'Calm Pilates class on peach mats.png', label: 'Movement / Studio', line: 'Classes for strength, mobility and calm.', studio: true,
+    title: 'Find your class.', intro: 'THERAPY Studio runs yoga, pilates and strength classes in Eltham, for every level.',
+    services: [svc('studio', 'The timetable, class types and current introductory offer.'), svc('recovery', 'Pair your classes with sauna or cold immersion.'), svc('members', 'Compare wellness centre memberships.')] },
+  { id: 'tired', img: U + 'THERAPY_HRV Testing_01.jpg', label: 'Burnout / exhaustion', line: 'Tired, wired or running on empty.',
+    title: 'Start with the Exhaustion Assessment.', intro: 'When you’re exhausted, it can be hard to know where to begin. The assessment brings your health history, sleep, wellbeing and goals into one conversation, with testing or referral considered where it’s indicated.',
+    services: [svc('exhaustion', 'Ask us what’s included, who reviews it and what it costs.'), svc('nurse', 'A shorter first conversation if you’d rather start there.'), svc('women', 'Our sleep pathway, if sleep is part of the picture.')] },
+  { id: 'group', img: U + 'Warm post-class connection in the studio-6.png', label: 'Organising a group or event', line: 'Teams, functions, retreats or celebrations.', group: true,
+    title: 'Let’s plan something together.', intro: 'From corporate wellness days to private functions and retreats, our team will put together options for your group.',
+    services: [svc('events', 'What’s coming up, and the kinds of group experiences we host.'), svc('nourish', 'Food and drinks for functions and events.'), svc('gifts', 'For teams, thank-yous and celebrations.')] }
+];
+const PREFS = [
+  { id: 'talk', label: 'Talk with someone first', line: 'We’ll get back to you and help plan your first visit.' },
+  { id: 'book', label: 'I’m ready to book', line: 'Go straight to booking.' },
+  { id: 'browse', label: 'Just looking for now', line: 'Show me where to read more.' }
+];
+const mail = (label) => 'mailto:hello@yourtherapy.au?subject=' + encodeURIComponent('Start here: ' + label) + '&body=' + encodeURIComponent('Hi THERAPY team,\n\nI’m interested in: ' + label + '\n\nThe best way to reach me is:\n');
+const enc = (p) => encodeURI(p);
+const APP_TABS = [
+  { id: 'memory', kicker: 'Your profile', title: 'Sleep, recovery and activity at a glance', body: 'Your wearable syncs each morning. Tap a score to see what shaped it, and your care team sees the same picture at your next visit.', old: 'Your visits, measures like HRV and VO₂ max, and wearable sleep data sit together, so changes are seen over time rather than in isolation.' },
+  { id: 'kit', kicker: 'At-home kit', title: 'Scan. Follow. Return. Review.', body: 'Scan the QR code on your kit to open a guided collection with an approved video. Send it back, and your care team reviews the results with you.' },
+  { id: 'diag', kicker: 'Diagnostics', title: 'Your results, explained', body: 'Fitness, heart-rate variability, body composition and, where clinically indicated, blood tests including hormones. Each result is talked through with you by your nurse.' },
+  { id: 'plan', kicker: 'Your plan', title: 'Goals set with your team', body: 'Your nurse or practitioner sets goals with you, then your sessions, classes and check-ins are planned around them.' },
+  { id: 'team', kicker: 'Your team', title: 'Message the people who know you', body: 'Ask a question between visits. Your team replies, and books a check-in when something needs a conversation.' }
+];
+const APP_CARDS = {
+  memory: { L: [{ icon: '◐', kicker: 'Wearable', text: 'Sleep synced from your watch' }, { icon: '▦', kicker: 'Body scan', text: 'September results added' }], R: [{ icon: '↗', kicker: 'Sleep trend', text: '40 min more a night than last month' }, { icon: '✎', kicker: 'Nurse note', text: 'Review HRV at your next visit' }] },
+  kit: { L: [{ icon: '⌗', kicker: 'Scan to begin', text: 'The QR code on your pouch opens your guide' }, { icon: '♀♂', kicker: 'Two kits', text: 'Women’s and men’s at-home collection' }], R: [{ icon: '▶', kicker: 'Collect', text: 'Step-by-step approved video' }, { icon: '↩', kicker: 'Return', text: 'Return envelope in the box' }] },
+  diag: { L: [{ icon: '♥', kicker: 'VO₂ max', text: 'Tested on the bike in clinic' }, { icon: '▦', kicker: 'Body scan', text: 'Muscle, fat and hydration' }], R: [{ icon: '✓', kicker: 'Nurse review', text: 'Every result talked through with you' }, { icon: '⟳', kicker: 'Re-test', text: 'Compare with your last results' }] },
+  plan: { L: [{ icon: '◎', kicker: 'Goal', text: 'Wind down before bed' }, { icon: '≋', kicker: 'Breathwork', text: '9D group session · Sun 5:00pm' }], R: [{ icon: '☰', kicker: 'Psychology', text: 'Session booked for next week' }, { icon: '✦', kicker: 'Myotherapy', text: 'Neck and shoulder session Wednesday' }] },
+  team: { L: [{ icon: '✉', kicker: 'Nurse', text: 'Replied in 4 minutes' }, { icon: '⇄', kicker: 'Shared notes', text: 'Your physio, myotherapist and psychologist share one plan' }], R: [{ icon: '✓', kicker: 'Check-in', text: 'Booked without a phone call' }, { icon: '♡', kicker: 'Between visits', text: 'Support when you need it' }] }
+};
+const METRICS = [
+  { id: 'hrv', label: 'HRV (7-day)', value: '62', unit: 'ms', note: 'steady', trend: '+4 ms', bars: [48, 52, 50, 55, 58, 57, 60, 62] },
+  { id: 'sleep', label: 'Sleep (avg)', value: '7h 10', unit: 'm', note: 'wearable', trend: '+40 min', bars: [55, 58, 52, 62, 66, 70, 72, 76] },
+  { id: 'vo2', label: 'VO₂ max', value: '38', unit: 'ml/kg', note: 'Sept test', trend: '+2', bars: [60, 60, 62, 62, 64, 64, 66, 68] },
+  { id: 'visits', label: 'Visits', value: '6', unit: 'this month', note: '2 classes', trend: '6 visits', bars: [30, 45, 40, 60, 50, 70, 65, 80] }
+];
+const DIAG = [
+  { id: 'vo2', name: 'VO₂ max', when: 'Cardio fitness · Sept', value: '38', unit: 'ml/kg/min', short: '38', ring: '68%', status: 'Good for age', ok: true, detail: 'How well your body uses oxygen during exercise.' },
+  { id: 'hrv', name: 'HRV', when: 'Nervous system · Oct', value: '62', unit: 'ms', short: '62 ms', ring: '62%', status: 'In range', ok: true, detail: 'Variation between heartbeats, measured at rest.' },
+  { id: 'body', name: 'Body composition', when: 'Technogym scan · Oct', value: '31.2', unit: 'kg muscle', short: '31.2 kg', ring: '74%', status: 'In range', ok: true, detail: 'Muscle, fat and hydration from a body scan.' },
+  { id: 'iron', name: 'Iron studies', when: 'Blood test · Nov', value: '18', unit: 'ferritin', short: 'Low', ring: '22%', status: 'Discuss with nurse', ok: false, detail: 'Ordered where clinically indicated and reviewed with you.' },
+  { id: 'horm', name: 'Hormone panel', when: 'Blood test · Nov', value: '6', unit: 'markers', short: 'Review', ring: '50%', status: 'Discuss with nurse', ok: false, detail: 'Ordered where clinically indicated, read alongside your symptoms, and reviewed with you.' },
+  { id: 'vitd', name: 'Vitamin D', when: 'Blood test · Nov', value: '72', unit: 'nmol/L', short: '72', ring: '72%', status: 'In range', ok: true, detail: 'Ordered where clinically indicated and reviewed with you.' }
+];
+const KIT_STEPS = [{ label: 'Prepare', text: 'Warm your arm, wash your hands and open the start-here card.' }, { label: 'Collect', text: 'Follow the video as you use the collection device. It takes a few minutes.' }, { label: 'Return', text: 'Seal the sample in the return envelope and post it back.' }];
+const SCORES = [
+  { id: 'sleep', label: 'Sleep', value: 82, word: 'Good', color: '#B9C6E2', note: 'You slept longer than your usual, with fewer wake-ups.', contrib: [['Total sleep', '7h 10m', 80], ['Efficiency', '88%', 88], ['Restfulness', 'Fair', 62], ['Timing', 'Good', 76]] },
+  { id: 'recovery', label: 'Recovery', value: 76, word: 'Steady', color: '#E3B98C', note: 'Your body looks reasonably recovered after Thursday’s session.', contrib: [['HRV balance', '62 ms', 74], ['Resting heart rate', '58 bpm', 82], ['Body temperature', 'Normal', 90], ['Previous day’s activity', 'Moderate', 64]] },
+  { id: 'activity', label: 'Activity', value: 68, word: 'Fair', color: '#AFC9A3', note: 'Two of three planned sessions done this week.', contrib: [['Daily movement', '7,400 steps', 70], ['Classes this week', '2 of 3', 66], ['Time standing', 'Good', 78], ['Training balance', 'Fair', 58]] }
+];
+const PROFILE = [{ id: 'feel', icon: '♡', label: 'How you feel', items: ['Energy 6/10', 'Sleep 7h 10m', 'Stress lower'] }, { id: 'tried', icon: '⌁', label: 'What you have tried', items: ['NeuroSuite ×4', 'Breathwork ×3', 'Pilates ×6', 'Myotherapy ×2'] }, { id: 'results', icon: '▤', label: 'Your reviewed results', go: 'diag' }, { id: 'plan', icon: '▦', label: 'Your agreed plan', go: 'plan' }];
+const PLAN = [{ name: 'NeuroSuite', when: 'Tue 6:30pm' }, { name: 'Myotherapy', when: 'Wed 12:30pm' }, { name: 'Physio check-in', when: 'Thu 8:00am' }, { name: 'Pilates', when: 'Thu 7:00am' }, { name: 'Breathwork', when: 'Sun 5:00pm' }, { name: 'Check-in with nurse', when: '14 Jan' }];
+const T = (tag, label, f) => ({ tag, label, img: enc(U + f) });
+const ROW_A = [T('Women’s health', 'Hormones', 'Restore-single-woman.png'), T('Nervous system', 'Stress & anxiety', 'web-THERAPY_PshycologyRoom.jpg'), T('Nervous system', 'Sleep', 'web-relaxation-area-01.jpg'), T('Nervous system', 'Breath & regulation', 'Six women in a softly dimmed studio.png'), T('Nervous system', 'Mood', 'Restore-single-woman.png'), T('Nervous system', 'Rest & focus', 'tile-mind.jpg'), T('Nervous system', 'Recovery', 'tile-ice.jpg')];
+const ROW_B = [T('Mind', 'Burnout', 'THERAPY_Oxygen_02.jpg'), T('Mind', 'Nervous system', 'THERAPY_ServicesArea_Red Light Panels_BrainTap.jpg'), T('Gut–mind', 'Gut health', 'THERAPY_Restaurant_02.jpg'), T('Gut–mind', 'Naturopathy', 'emma-naturopath.jpeg'), T('Gut–mind', 'Nourish', 'THERAPY_Cafe_01.jpg'), T('Gut–mind', 'Hormones & cycles', 'Two women in a restorative studio.png'), T('Gut–mind', 'Movement', 'Calm Pilates class on peach mats.png'), T('Gut–mind', 'Connection', 'Three women chatting-left.png'), T('Body', 'Myotherapy', 'THERAPY_Physiotherapy_02_nude.jpg'), T('Body', 'Physiotherapy', 'THERAPY_Physiotherapy_02_noface.jpg')];
+
+class Component extends DCLogic {
+  state = { step: null, reason: null, pref: null, open: 0, appTab: 'memory', tick: 0, auto: true, metric: 'hrv', planDone: [true, true, false, false, false, false], teamBooked: false, teamLater: false, diag: 'vo2', kitStep: 0, prOpen: 'feel', score: 'sleep' };
+  componentDidMount() { this._iv = setInterval(() => { if (!this.state.auto) return; this.setState(s => { const n = s.tick + 1; if (n >= 8) { const ids = APP_TABS.map(x => x.id); return { tick: 0, appTab: ids[(ids.indexOf(s.appTab) + 1) % ids.length] }; } return { tick: n }; }); }, 1000); }
+  componentWillUnmount() { clearInterval(this._iv); }
+  go = (patch) => { this.setState(patch); if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  renderVals() {
+    const p = this.props;
+    const step = this.state.step ?? p.previewStep ?? 'reason';
+    const reason = REASONS.find(r => r.id === (this.state.reason ?? p.previewReason ?? 'notme')) || REASONS[0];
+    const pref = PREFS.find(x => x.id === (this.state.pref ?? 'talk'));
+    const stepNum = step === 'reason' ? 1 : step === 'first' ? 2 : 3;
+    const enquire = { label: reason.group ? 'Enquire about your group' : 'Talk with our team', href: mail(reason.label), target: '_self' };
+    const book = reason.studio ? { label: 'Book a class', href: STUDIO_BOOK, target: '_blank' } : reason.group ? { label: 'See what’s on', href: 'events.html', target: '_self' } : { label: 'Book your first visit', href: BOOK, target: '_blank' };
+    const read = { label: 'Explore ' + reason.services[0].name, href: reason.services[0].href, target: '_self' };
+    const [a, b] = reason.group ? [enquire, book] : pref.id === 'book' ? [book, enquire] : pref.id === 'browse' ? [read, enquire] : [enquire, book];
+    return {
+      stepNum, progress: (stepNum / 3 * 100) + '%', canGoBack: stepNum > 1,
+      isReason: step === 'reason', isFirst: step === 'first', isResult: step === 'result',
+      reason: Object.assign({}, reason, { img: enc(reason.img) }), pref,
+      showProfile: p.showProfile ?? true,
+      appTabs: APP_TABS.map(x => { const on = this.state.appTab === x.id; return { ...x, active: on, bg: on ? '#F7EFE2' : 'transparent', color: on ? '#1F1A15' : '#E1D6C6', progress: on ? (this.state.auto ? (this.state.tick / 8 * 100) + '%' : '100%') : '0%', pick: () => this.setState({ appTab: x.id, auto: false, tick: 0 }) }; }),
+      appTab: APP_TABS.find(x => x.id === this.state.appTab),
+      appCardsL: APP_CARDS[this.state.appTab].L, appCardsR: APP_CARDS[this.state.appTab].R,
+      metrics: METRICS.map(m => { const on = this.state.metric === m.id; return { ...m, bg: on ? '#F3E6D4' : '#FFFFFF', border: on ? 'rgba(168,122,66,0.5)' : 'rgba(31,26,21,0.06)', pick: () => this.setState({ metric: m.id, auto: false }) }; }),
+      metric: (() => { const m = METRICS.find(x => x.id === this.state.metric); return { label: m.label, trend: m.trend, bars: m.bars.map((v, i) => ({ h: v + '%', c: i >= 5 ? '#A87A42' : '#E8C9A6' })) }; })(),
+      planItems: PLAN.map((p, i) => { const d = this.state.planDone[i]; return { ...p, ring: d ? '#A87A42' : 'rgba(31,26,21,0.25)', fill: d ? '#A87A42' : 'transparent', tick: d ? '✓' : '', toggle: () => this.setState(s => { const pd = s.planDone.slice(); pd[i] = !pd[i]; return { planDone: pd, auto: false }; }) }; }),
+      planDone: this.state.planDone.filter(Boolean).length, planTotal: PLAN.length, planPct: (this.state.planDone.filter(Boolean).length / PLAN.length * 100) + '%',
+      teamBooked: this.state.teamBooked, teamLater: this.state.teamLater, teamNotBooked: !this.state.teamBooked && !this.state.teamLater, bookTeam: () => this.setState({ teamBooked: true, auto: false }), laterTeam: () => this.setState({ teamLater: true, auto: false }),
+      appIsDiag: this.state.appTab === 'diag', appIsKit: this.state.appTab === 'kit',
+      kitSteps: KIT_STEPS.map((k, i) => ({ label: k.label, fill: i <= this.state.kitStep ? '#A87A42' : '#F8F3EC', weight: i === this.state.kitStep ? '700' : '500', pick: () => this.setState({ kitStep: i, auto: false }) })),
+      kitStepText: KIT_STEPS[this.state.kitStep].text,
+      askQuestion: () => this.setState({ appTab: 'team', auto: false, tick: 0 }),
+      nextStep: () => this.setState({ appTab: 'plan', auto: false, tick: 0 }),
+      scores: SCORES.map(s => ({ label: s.label, value: s.value, color: s.color, pct: s.value + '%', opacity: this.state.score === s.id ? '1' : '0.55', pick: () => this.setState({ score: s.id, auto: false }) })),
+      score: (() => { const s = SCORES.find(x => x.id === this.state.score); return { label: s.label, word: s.word, color: s.color, note: s.note, contrib: s.contrib.map(c => ({ name: c[0], val: c[1], pct: c[2] + '%' })) }; })(),
+      profileRows: PROFILE.map(p => { const open = !p.go && this.state.prOpen === p.id; return { ...p, open, items: (p.items || []).map(x => ({ t: x })), chev: p.go ? '›' : (open ? '⌄' : '›'), border: open ? 'rgba(168,122,66,0.45)' : 'rgba(31,26,21,0.08)', pick: () => p.go ? this.setState({ appTab: p.go, auto: false, tick: 0 }) : this.setState(s => ({ prOpen: s.prOpen === p.id ? null : p.id, auto: false })) }; }),
+      diag: (() => { const d = DIAG.find(x => x.id === this.state.diag); return { ...d, chipBg: d.ok ? '#E6EFE3' : '#F6E3D3', chipC: d.ok ? '#3F6B3A' : '#8A4B1E' }; })(),
+      diagInRange: DIAG.filter(d => d.ok).length + ' of ' + DIAG.length,
+      diagList: DIAG.map(d => ({ ...d, bg: this.state.diag === d.id ? '#F6F3EF' : 'transparent', dot: d.ok ? '#6E9A63' : '#C9773A', pick: () => this.setState({ diag: d.id, auto: false }) })),
+      appIsMemory: this.state.appTab === 'memory', appIsPlan: this.state.appTab === 'plan', appIsTeam: this.state.appTab === 'team',
+      tilesA: ROW_A.concat(ROW_A), tilesB: ROW_B.concat(ROW_B),
+      showCrisis: !!reason.crisis,
+      reasons: REASONS.map(r => ({ label: r.label, line: r.line, img: enc(r.img), pick: () => this.go({ reason: r.id, step: 'first', open: 0 }) })),
+      prefs: PREFS.map(x => ({ label: x.label, line: x.line, pick: () => this.go({ pref: x.id, step: 'result', reason: reason.id }) })),
+      services: reason.services.map((s, i) => ({ ...s, open: this.state.open === i, icon: this.state.open === i ? '−' : '+', toggle: () => this.setState(st => ({ open: st.open === i ? -1 : i })) })),
+      cta: { primaryLabel: a.label, primaryHref: a.href, primaryTarget: a.target, secondaryLabel: b.label, secondaryHref: b.href, secondaryTarget: b.target },
+      back: () => this.go({ step: step === 'result' ? 'first' : 'reason', reason: reason.id }),
+      restart: () => this.go({ step: 'reason', reason: null, pref: null, open: 0 })
+    };
+  }
+}
+</script>
+</body>
+</html>
