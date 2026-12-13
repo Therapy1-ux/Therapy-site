@@ -65,9 +65,7 @@
   var BOOKING = {}, MISSING = [];
   Object.keys(IDS).forEach(function (slug) {
     var v = IDS[slug];
-    // No serviceId yet: send people to the full booking board (where every service is listed)
-    // rather than to another service's booking page.
-    if (v === NEED_ID) { MISSING.push(slug); v = BOARD; }
+    if (v === NEED_ID) { MISSING.push(slug); v = IDS[FALLBACK_SLUG]; }
     BOOKING[slug] = toUrl(v);
   });
 
@@ -84,7 +82,7 @@
       return BOOKING[FALLBACK_SLUG];
     }
     if (MISSING.indexOf(slug) > -1 && isDev() && root.console && !warned[slug]) {
-      warned[slug] = 1; console.warn('[booking] ' + slug + ': NEED_ID — falling back to the booking board');
+      warned[slug] = 1; console.warn('[booking] ' + slug + ': NEED_ID — falling back to nurse-consult (377799)');
     }
     return BOOKING[slug];
   }
@@ -97,17 +95,9 @@
     var url = bookingUrl(slug);
     if (el.getAttribute('href') !== url) el.setAttribute('href', url);
   }
-  // General "Book" buttons: one source of truth for the booking board, wherever they are on the site.
-  function wireBoard(el) {
-    if (el.tagName !== 'A') return;
-    if (el.getAttribute('href') !== BOARD) el.setAttribute('href', BOARD);
-  }
   function wireAll(scope) {
-    var d = scope || root.document;
-    var list = d.querySelectorAll('a[data-booking]');
+    var list = (scope || root.document).querySelectorAll('a[data-booking]');
     for (var i = 0; i < list.length; i++) wire(list[i]);
-    var boards = d.querySelectorAll('[data-book-board]');
-    for (var j = 0; j < boards.length; j++) wireBoard(boards[j]);
   }
   if (root.document && root.MutationObserver) {
     var start = function () {
@@ -127,7 +117,7 @@
   }
 
   var api = { BOOKING: BOOKING, BOOKING_MISSING: MISSING, BOARD_URL: BOARD, bookingUrl: bookingUrl, wireAll: wireAll };
-  if (isDev() && root.console && MISSING.length) console.warn('[booking] ' + MISSING.length + ' slug(s) unmapped, using the booking board: ' + MISSING.join(', '));
+  if (isDev() && root.console && MISSING.length) console.warn('[booking] ' + MISSING.length + ' slug(s) unmapped, using nurse-consult: ' + MISSING.join(', '));
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.BOOKING = BOOKING; root.THERAPY_BOOKING = api;
 })(typeof window !== 'undefined' ? window : globalThis);
