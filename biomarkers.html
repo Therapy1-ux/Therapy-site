@@ -227,7 +227,7 @@ a{text-decoration:none;color:inherit}::selection{background:#9c7a57;color:#F2ECE
             <sc-for list="{{ cartItems }}" as="c" hint-placeholder-count="1">
               <a href="{{ c.url }}" target="_blank" rel="noopener" style="display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:0 22px;background:#31261D;color:#F2ECE3;border-radius:999px;font-size:14.5px;font-weight:600"><span>Order {{ c.name }}</span><span>↗</span></a>
             </sc-for>
-            <p style="margin:8px 0 0;font-size:14px;line-height:1.6;color:#5F5347">When your results are in your i-screen dashboard, <a href="https://momence.com/appointments/appointment-reservation/143784?boardId=103060&amp;serviceId=377799" target="_blank" rel="noopener" style="color:#31261D;text-decoration:underline">book your results consult</a>.</p>
+            <p style="margin:8px 0 0;font-size:14px;line-height:1.6;color:#5F5347">When your results are in your i-screen dashboard, <a aria-label="book your results consult" href="https://momence.com/appointments/appointment-reservation/143784?boardId=103060&amp;serviceId=377799" target="_blank" rel="noopener" style="color:#31261D;text-decoration:underline">Book now</a>.</p>
             <button type="button" onClick="{{ backToCart }}" style="align-self:flex-start;min-height:44px;padding:0;background:none;border:0;color:#7C5B38;font:600 13px 'Open Sans',sans-serif;text-decoration:underline;cursor:pointer">Back to cart</button>
           </div>
         </sc-if>
