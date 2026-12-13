@@ -87,8 +87,8 @@
           </div></div>
         </div>
       </section>
-      <section data-screen-label="00 Connected" style="margin:0 calc(-1 * clamp(16px,4vw,36px));background:#EDE3D5">
-        <img src="uploads/IMG_8570.PNG" alt="THERAPY women's and men's at-home blood collection kits with the My THERAPY app showing a collection guide and a response profile" style="display:block;width:100%;height:auto">
+      <section data-screen-label="00 Connected" style="margin:0 calc(-1 * clamp(16px,4vw,36px));background:linear-gradient(150deg,#7A5836 0%,#4A3718 52%,#211610 100%);min-height:clamp(200px,26vw,380px);display:flex;align-items:center;justify-content:center">
+        <img src="uploads/therapy-wordmark-brass.png" alt="THERAPY" style="height:clamp(20px,2.6vw,32px);width:auto;display:block;opacity:0.92">
       </section>
       <section data-screen-label="00 Read in context" style="position:relative;margin:0 calc(-1 * clamp(16px,4vw,36px)) clamp(48px,7vw,80px);min-height:100vh;display:flex;align-items:center;padding:clamp(56px,6vw,120px) clamp(16px,4vw,80px);background:#1A130D;overflow:hidden;color:#F7EFE2">
         <div style="position:absolute;inset:0;background:url('uploads/web-relaxation-area-01.jpg') center/cover no-repeat;opacity:0.5;filter:blur(1px);transform:scale(1.03)"></div>
@@ -443,7 +443,7 @@ const PROFILE = [{ id: 'feel', icon: '♡', label: 'How you feel', items: ['Ener
 const PLAN = [{ name: 'NeuroSuite', when: 'Tue 6:30pm' }, { name: 'Myotherapy', when: 'Wed 12:30pm' }, { name: 'Physio check-in', when: 'Thu 8:00am' }, { name: 'Pilates', when: 'Thu 7:00am' }, { name: 'Breathwork', when: 'Sun 5:00pm' }, { name: 'Check-in with nurse', when: '14 Jan' }];
 const T = (tag, label, f) => ({ tag, label, img: enc(U + f) });
 const ROW_A = [T('Women’s health', 'Hormones', 'Restore-single-woman.png'), T('Nervous system', 'Stress & anxiety', 'web-THERAPY_PshycologyRoom.jpg'), T('Nervous system', 'Sleep', 'web-relaxation-area-01.jpg'), T('Nervous system', 'Breath & regulation', 'Six women in a softly dimmed studio.png'), T('Nervous system', 'Mood', 'Restore-single-woman.png'), T('Nervous system', 'Rest & focus', 'tile-mind.jpg'), T('Nervous system', 'Recovery', 'tile-ice.jpg')];
-const ROW_B = [T('Mind', 'Burnout', 'THERAPY_Oxygen_02.jpg'), T('Mind', 'Nervous system', 'THERAPY_ServicesArea_Red Light Panels_BrainTap.jpg'), T('Gut–mind', 'Gut health', 'THERAPY_Restaurant_02.jpg'), T('Gut–mind', 'Naturopathy', 'emma-naturopath.jpeg'), T('Gut–mind', 'Nourish', 'THERAPY_Cafe_01.jpg'), T('Gut–mind', 'Hormones & cycles', 'Two women in a restorative studio.png'), T('Gut–mind', 'Movement', 'Calm Pilates class on peach mats.png'), T('Gut–mind', 'Connection', 'Three women chatting-left.png'), T('Body', 'Myotherapy', 'THERAPY_Physiotherapy_02_nude.jpg'), T('Body', 'Physiotherapy', 'THERAPY_Physiotherapy_02_noface.jpg')];
+const ROW_B = [T('Mind', 'Burnout', 'THERAPY_Oxygen_02.jpg'), T('Mind', 'Nervous system', 'THERAPY_ServicesArea_Red Light Panels_BrainTap.jpg'), T('Gut–mind', 'Gut health', 'THERAPY_Restaurant_02.jpg'), T('Gut–mind', 'Naturopathy', 'THERAPY_PshycologyRoom.jpg'), T('Gut–mind', 'Nourish', 'THERAPY_Cafe_01.jpg'), T('Gut–mind', 'Hormones & cycles', 'Two women in a restorative studio.png'), T('Gut–mind', 'Movement', 'Calm Pilates class on peach mats.png'), T('Gut–mind', 'Connection', 'Three women chatting-left.png'), T('Body', 'Myotherapy', 'THERAPY_Physiotherapy_02_nude.jpg'), T('Body', 'Physiotherapy', 'THERAPY_Physiotherapy_02_noface.jpg')];
 
 class Component extends DCLogic {
   state = { step: null, reason: null, pref: null, open: 0, appTab: 'memory', tick: 0, auto: true, metric: 'hrv', planDone: [true, true, false, false, false, false], teamBooked: false, teamLater: false, diag: 'vo2', kitStep: 0, prOpen: 'feel', score: 'sleep' };
