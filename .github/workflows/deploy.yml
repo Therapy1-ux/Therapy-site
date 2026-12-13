@@ -14,13 +14,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Assemble site
         run: |
-          mkdir -p _site/uploads
-          for d in */; do
-            if [ -d "${d}uploads" ]; then cp -rn "${d}uploads/." _site/uploads/; fi
-          done
-          cp -n *.mp4 _site/uploads/ 2>/dev/null || true
-          cp -rf "seo-audit-pack 3/"* _site/ 2>/dev/null || true
-          for d in about all-access cafe contact dining events frequently-asked-questions memberships packages privacy-policy referral-form services terms-conditions; do
+          mkdir -p _site
+          # one canonical image/video folder — no merging of per-batch folders
+          cp -rf uploads _site/uploads
+          for d in about all-access assets cafe contact data dining events frequently-asked-questions memberships packages privacy-policy referral-form services terms-conditions; do
             if [ -d "$d" ]; then cp -rf "$d" _site/; fi
           done
           cp -f *.html _site/ 2>/dev/null || true
