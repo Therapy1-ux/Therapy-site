@@ -2,17 +2,406 @@
 <html lang="en-AU">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Page moved — THERAPY™</title>
-<meta name="robots" content="noindex,follow">
-<link rel="canonical" href="https://yourtherapy.au/index.html#start">
-<meta http-equiv="refresh" content="0;url=/index.html#start">
-<script>location.replace("/index.html#start" + location.hash);</script>
-<style>body{margin:0;font-family:'Open Sans',system-ui,sans-serif;background:#241A11;color:#E8C9A6;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:24px}a{color:#E3B98C}p{font-size:15px;line-height:1.6;max-width:34em}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where do I start? | THERAPY™ Eltham</title>
+<meta name="description" content="Two questions and we will tell you the one thing to book first at THERAPY Eltham — with the price, and why it is the right place to begin.">
+<link rel="canonical" href="https://yourtherapy.au/start-here.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="THERAPY">
+<meta property="og:locale" content="en_AU">
+<meta property="og:title" content="Where do I start? | THERAPY™ Eltham">
+<meta property="og:description" content="Two questions and we will tell you the one thing to book first at THERAPY Eltham — with the price, and why it is the right place to begin.">
+<meta property="og:url" content="https://yourtherapy.au/start-here.html">
+<meta property="og:image" content="https://yourtherapy.au/uploads/THERAPY_FrontCrop_02.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#241A11">
+<link rel="icon" href="/uploads/therapy-brandmark-gold.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/data/booking.js?v=20261213" defer></script>
 </head>
 <body>
-<div>
-<p>This page has moved. <a href="/index.html#start">Continue to THERAPY™</a>.</p>
-</div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap hdr">
+    <a class="brand" href="/" aria-label="THERAPY — home">
+      <img src="/uploads/therapy-wordmark-brass.png" alt="THERAPY" width="2502" height="323">
+    </a>
+    <nav class="nav-desktop" aria-label="Site">
+        <a href="/services.html">Services</a>
+        <a href="/memberships.html">Memberships</a>
+        <a href="/studio.html">Studio</a>
+        <a href="/menu.html">Café</a>
+        <a href="/visit.html">Visit</a>
+    </nav>
+    <div class="hdr-cta">
+      <a class="hdr-gift" href="/gift-vouchers.html">Gift vouchers</a>
+      <a class="btn btn-primary" href="https://momence.com/appointments/appointment-reservation/143784" data-book-board>Book</a>
+    </div>
+    <div class="nav-mobile">
+      <details>
+        <summary>Menu</summary>
+        <nav aria-label="Site">
+          <a href="/services.html">Services</a>
+          <a href="/memberships.html">Memberships</a>
+          <a href="/studio.html">Studio</a>
+          <a href="/menu.html">Café</a>
+          <a href="/visit.html">Visit</a>
+          <a href="/start-here.html" aria-current="page">Where do I start?</a>
+          <a href="/about.html">About THERAPY</a>
+          <a href="/gift-vouchers.html">Gift vouchers</a>
+          <a href="/events.html">Private events</a>
+          <a href="/sorrento.html">Hotel Sorrento summer residency</a>
+          <a href="/iv-therapy.html">IV therapy</a>
+          <div class="sep" role="presentation"></div>
+          <a class="btn btn-primary" href="https://momence.com/appointments/appointment-reservation/143784" data-book-board>Book a session</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="section" style="padding-bottom:0">
+  <div class="wrap">
+    <div style="max-width:44em">
+      <p class="eyebrow">Start here</p>
+      <h1 style="font-size:clamp(2.1rem,4.6vw,3.2rem)">Where do I start?</h1>
+      <p class="lede">Two questions. We will tell you the one thing to book first, what it costs, and why it is the right place to begin — for you, not for everyone.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="quiz" id="quiz">
+      <div class="quiz-meta">
+        <span class="quiz-count" id="quizCount">Question 1 of 2</span>
+        <span class="quiz-bar" aria-hidden="true"><span id="quizBar"></span></span>
+      </div>
+
+      <!-- step 1 -->
+      <div class="quiz-step" id="step1">
+        <h2 id="q1label">What brings you in?</h2>
+        <p class="sub">Pick the one that fits best. You can change it later.</p>
+        <div class="q-options" role="group" aria-labelledby="q1label" id="q1options"></div>
+      </div>
+
+      <!-- step 2 -->
+      <div class="quiz-step" id="step2" hidden>
+        <h2 id="q2label">And how would you like to start?</h2>
+        <p class="sub" id="q2sub"></p>
+        <div class="q-options" role="group" aria-labelledby="q2label" id="q2options"></div>
+        <button type="button" class="quiz-back" id="backBtn">← Back</button>
+      </div>
+
+      <!-- result -->
+      <div class="quiz-step" id="step3" hidden aria-live="polite">
+        <div class="result" id="result"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px">
+          <button type="button" class="quiz-back" id="editBtn">← Change my second answer</button>
+          <button type="button" class="quiz-back" id="againBtn">↺ Start again</button>
+        </div>
+      </div>
+    </div>
+
+    <noscript>
+      <div class="panel" style="margin-top:24px;max-width:760px">
+        <h3 style="margin-top:0">The quiz needs JavaScript</h3>
+        <p class="small">No problem — these are the four places most people start. Or call us on <a class="link" href="tel:+61456582489">0456 582 489</a> and we will work it out together.</p>
+        <ul class="price-list" style="margin-top:12px">
+          <li><span class="name">Recover <span class="meta">sauna, ice bath, cryotherapy</span></span><span class="amt"><a class="link" href="/services.html#recover">See</a></span></li>
+          <li><span class="name">Talk to someone <span class="meta">psychology, myotherapy, naturopathy</span></span><span class="amt"><a class="link" href="/services.html#talk">See</a></span></li>
+          <li><span class="name">Move <span class="meta">Studio classes, casual $35</span></span><span class="amt"><a class="link" href="/studio.html">See</a></span></li>
+          <li><span class="name">Understand your body <span class="meta">nurse consult, bloods, scans</span></span><span class="amt"><a class="link" href="/services.html#testing">See</a></span></li>
+        </ul>
+      </div>
+    </noscript>
+
+    <p class="pricenote" style="max-width:760px">Not sure, or would rather talk to a person? <a class="link" href="https://momence.com/appointments/appointment-reservation/143784" data-book-board>Book a nurse consultation</a> — fifteen minutes, and they will tell you honestly if we are the right place.</p>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>Every price, in one place.</h2>
+    <p>If you would rather browse than answer questions, the services page lists everything you can book with prices in Australian dollars.</p>
+    <div class="row"><a class="btn btn-primary" href="/services.html" data-book-board>See what you can book</a><a class="btn btn-light" href="https://momence.com/appointments/appointment-reservation/143784">Book a session</a></div>
+  </div>
+</section>
+
+<script>
+(function () {
+  "use strict";
+
+  var BOOK = "https://momence.com/appointments/appointment-reservation/143784";
+  var CONSULT = { label: "Book a nurse consultation", href: BOOK, board: true };
+
+  var GOALS = [
+    { key: "unsure",  label: "I don't feel like myself", hint: "Something is off and I am not sure what." },
+    { key: "sleep",   label: "Sleep", hint: "Falling asleep, staying asleep, or waking unrested." },
+    { key: "stress",  label: "Stress, anxiety or low mood", hint: "Feeling stretched, anxious or flat." },
+    { key: "women",   label: "Perimenopause or women's health", hint: "Changes in sleep, mood, energy or your cycle." },
+    { key: "recovery",label: "Recovering from training or injury", hint: "Sore, run down or training hard." },
+    { key: "move",    label: "Movement and classes", hint: "Strength, mobility and calm, in a group." },
+    { key: "burnout", label: "Burnout or exhaustion", hint: "Tired, wired, running on empty." },
+    { key: "event",   label: "A group or an event", hint: "A team day, function or celebration." }
+  ];
+
+  var STYLES = [
+    { key: "talk",    label: "Talk it through first", hint: "A conversation before anything is booked." },
+    { key: "session", label: "Book one session", hint: "Try the thing itself, once." },
+    { key: "regular", label: "Something regular", hint: "Build it into the week." }
+  ];
+
+  // RESULTS[goal][style] -> what to book first
+  var RESULTS = {
+    unsure: {
+      talk:    { title: "A nurse consultation", why: "Fifteen minutes with a registered nurse. They map where you actually are, tell you what would help, and say so if we are not it.", price: "", note: "Price confirmed at booking", cta: CONSULT },
+      session: { title: "The hot-and-cold circuit", why: "Thirty minutes: infrared sauna, then the hydrogen ice bath. The simplest way to feel what this place does before committing to anything.", price: "", note: "Price at booking", cta: { label: "Book a session", href: BOOK, board: true } },
+      regular: { title: "A membership, starting at $79 a week", why: "One supported visit a week, unlimited cryotherapy and the hot-and-cold circuit every time. Six-month minimum, then ongoing.", price: "$79", note: "per week", cta: { label: "Compare the levels", href: "/memberships.html" } }
+    },
+    sleep: {
+      talk:    { title: "A nurse consultation", why: "Sleep that has shifted usually has a physical driver — hormones, iron, thyroid, stress. A nurse can order the bloods that answer it, and point you to psychology if that is the missing piece.", price: "", note: "Price confirmed at booking", cta: CONSULT },
+      session: { title: "A NeuroSuite session", why: "Five calming therapies at once — light, sound, PEMF, compression and hydrogen — while you lie down. No effort required, which is the point when you are exhausted.", price: "", note: "Price at booking", cta: { label: "Book a NeuroSuite", href: BOOK, board: true } },
+      regular: { title: "The Rebalance membership", why: "Two visits a week, so the nervous-system work is regular rather than occasional. $159 a week, including unlimited cryotherapy and the hot-and-cold circuit.", price: "$159", note: "per week", cta: { label: "See what is included", href: "/memberships.html#levels" } }
+    },
+    stress: {
+      talk:    { title: "Psychology", why: "Registered psychologists, trauma-informed and neurodiversity-affirming. No referral needed, and a Mental Health Care Plan gives you a Medicare rebate.", price: "", note: "Fee confirmed at booking", cta: { label: "See who you can see", href: "/services.html#talk" } },
+      session: { title: "Breathwork or the NeuroSuite", why: "One session that down-shifts the nervous system without needing to talk about anything. A good first step if therapy feels like a big door to open.", price: "", note: "Price at booking", cta: { label: "Book a session", href: BOOK, board: true } },
+      regular: { title: "The Regulate membership", why: "One restorative visit a week — NeuroSuite, light bed or cryo — plus the hot-and-cold circuit and unlimited cryotherapy. $79 a week.", price: "$79", note: "per week", cta: { label: "See what is included", href: "/memberships.html#levels" } }
+    },
+    women: {
+      talk:    { title: "A nurse consultation with hormone pathology", why: "Perimenopause shows up as sleep, mood and energy long before it shows up as a hot flush. Bloods plus a telehealth GP review tells you what is actually changing.", price: "", note: "Price confirmed at booking", cta: CONSULT },
+      session: { title: "A NeuroSuite session", why: "A quiet, seated-or-lying session that calms the nervous system — useful on the days the symptoms are loudest, and a low-commitment way to start.", price: "", note: "Price at booking", cta: { label: "Book a NeuroSuite", href: BOOK, board: true } },
+      regular: { title: "The Rebalance membership", why: "Two visits a week with diagnostics built in — body scan twice a year, gut scan quarterly, and a nurse consult included at Level 3 if you want the clinical side too.", price: "$159", note: "per week", cta: { label: "Compare the levels", href: "/memberships.html#levels" } }
+    },
+    recovery: {
+      talk:    { title: "Myotherapy", why: "An assessment first, then hands-on treatment for what is actually restricted, with a plan for between appointments. EPC plans are accepted for physiotherapy.", price: "", note: "Fee confirmed at booking", cta: { label: "See bodywork", href: "/services.html#talk" } },
+      session: { title: "Cryotherapy and the hot-and-cold circuit", why: "A couple of minutes in cold, dry air, then sauna and ice bath. The fastest full reset we do, and the one athletes book before a heavy week.", price: "", note: "Price at booking", cta: { label: "Book a session", href: BOOK, board: true } },
+      regular: { title: "The Rebalance membership", why: "Two recovery sessions a week, unlimited cryotherapy, and 10% off massages. Built for people training consistently, not occasionally.", price: "$159", note: "per week", cta: { label: "See what is included", href: "/memberships.html#levels" } }
+    },
+    move: {
+      talk:    { title: "A casual Studio class", why: "Forty-five minutes, $35, nothing to sign. Fifteen formats across four temperatures, so you can find the one that fits before you commit.", price: "$35", note: "single class", cta: { label: "See the timetable", href: "https://momence.com/u/therapy-JtQjAN" } },
+      session: { title: "A casual Studio class", why: "Start with one class — hot Pilates is the signature, breathwork is the gentlest. $35, and you do not need a membership.", price: "$35", note: "single class", cta: { label: "See the timetable", href: "https://momence.com/u/therapy-JtQjAN" } },
+      regular: { title: "A Studio membership, from $59 a week", why: "Two classes a week at $59, or unlimited at $69 including cryotherapy. Class packs from $155 if you would rather not commit to a term.", price: "$59", note: "per week", cta: { label: "See class prices", href: "/studio.html#prices" } }
+    },
+    burnout: {
+      talk:    { title: "The Exhaustion Assessment", why: "For tiredness that rest has not fixed. 210 biomarkers, a nervous-system baseline, sleep, hormones and gut markers — then a written plan reviewed with you.", price: "", note: "Price confirmed at booking", cta: { label: "Enquire about the assessment", href: "mailto:" + "hello@yourtherapy.au?subject=Exhaustion%20Assessment" } },
+      session: { title: "The hot-and-cold circuit, then a massage", why: "Thirty minutes of sauna and ice bath, then a 60-minute massage at $120. One afternoon that gives the body permission to stop.", price: "$120", note: "massage, 60 min", cta: { label: "Book a massage", href: BOOK, board: true } },
+      regular: { title: "The Integrate membership", why: "Three visits a week, unlimited cryotherapy, ReOxy and ExoMind included, plus a nurse consult and VO₂ max testing. $249 a week, for people rebuilding properly.", price: "$249", note: "per week", cta: { label: "See what is included", href: "/memberships.html#levels" } }
+    },
+    event: {
+      talk:    { title: "Talk to our events team", why: "One minimum spend, no venue hire, and exclusive use of the building. Up to 180 cocktail style, or 80 seated for dinner.", price: "From $3,500", note: "minimum spend", cta: { label: "See event packages", href: "/events.html#packages" } },
+      session: { title: "A private event, quoted properly", why: "Tell us the date, the headcount and the occasion. Every enquiry gets a call back within one business day, with a real number rather than a range.", price: "From $3,500", note: "minimum spend", cta: { label: "See event packages", href: "/events.html#packages" } },
+      regular: { title: "A corporate partnership", why: "Leadership days, team experiences and client events, built around the body rather than a conference room. Per-person pricing from $95.", price: "From $95", note: "per person", cta: { label: "Plan a corporate day", href: "/events.html#corporate" } }
+    }
+  };
+
+  var state = { goal: null, style: null };
+  var el = {
+    step1: document.getElementById("step1"),
+    step2: document.getElementById("step2"),
+    step3: document.getElementById("step3"),
+    q1: document.getElementById("q1options"),
+    q2: document.getElementById("q2options"),
+    q2sub: document.getElementById("q2sub"),
+    bar: document.getElementById("quizBar"),
+    count: document.getElementById("quizCount"),
+    result: document.getElementById("result"),
+    back: document.getElementById("backBtn"),
+    edit: document.getElementById("editBtn"),
+    again: document.getElementById("againBtn")
+  };
+
+  function makeOptions(list, onPick) {
+    var frag = document.createDocumentFragment();
+    list.forEach(function (item) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "q-opt";
+      var inner = document.createElement("span");
+      var lbl = document.createElement("span");
+      lbl.className = "lbl";
+      lbl.textContent = item.label;
+      inner.appendChild(lbl);
+      if (item.hint) {
+        var hint = document.createElement("span");
+        hint.className = "hint";
+        hint.textContent = item.hint;
+        inner.appendChild(hint);
+      }
+      var chev = document.createElement("span");
+      chev.className = "chev";
+      chev.setAttribute("aria-hidden", "true");
+      chev.textContent = "\u2192";
+      b.appendChild(inner);
+      b.appendChild(chev);
+      b.addEventListener("click", function () { onPick(item); });
+      frag.appendChild(b);
+    });
+    return frag;
+  }
+
+  function show(step) {
+    el.step1.hidden = step !== 1;
+    el.step2.hidden = step !== 2;
+    el.step3.hidden = step !== 3;
+    var pct = step === 1 ? 0 : step === 2 ? 50 : 100;
+    el.bar.style.width = pct + "%";
+    el.count.textContent = step === 3 ? "Your starting point" : "Question " + step + " of 2";
+  }
+
+  function renderResult() {
+    var data = (RESULTS[state.goal] || {})[state.style];
+    if (!data) return;
+    var goalLabel = (GOALS.filter(function (g) { return g.key === state.goal; })[0] || {}).label || "";
+    var wrap = document.createElement("div");
+
+    var eyebrow = document.createElement("p");
+    eyebrow.className = "eyebrow";
+    eyebrow.textContent = "For " + goalLabel.toLowerCase();
+    wrap.appendChild(eyebrow);
+
+    var h = document.createElement("h2");
+    h.textContent = data.title;
+    h.setAttribute("tabindex", "-1");
+    wrap.appendChild(h);
+
+    var p = document.createElement("p");
+    p.textContent = data.why;
+    wrap.appendChild(p);
+
+    if (data.price || data.note) {
+      var price = document.createElement("p");
+      price.className = "price";
+      price.textContent = data.price || data.note;
+      if (data.price && data.note) {
+        var small = document.createElement("small");
+        small.textContent = data.note;
+        price.appendChild(small);
+      }
+      wrap.appendChild(price);
+    }
+
+    var row = document.createElement("div");
+    row.className = "row";
+    var a = document.createElement("a");
+    a.className = "btn btn-primary";
+    a.href = data.cta.href;
+    if (data.cta.board) a.setAttribute("data-book-board", "");
+    a.textContent = data.cta.label;
+    row.appendChild(a);
+
+    var alt = document.createElement("a");
+    alt.className = "btn btn-ghost";
+    alt.href = "tel:" + "\u002B61456582489";
+    alt.textContent = "Call 0456 582 489";
+    row.appendChild(alt);
+    wrap.appendChild(row);
+
+    el.result.innerHTML = "";
+    el.result.appendChild(wrap);
+    el.result.querySelector("h2").focus();
+    if (window.THERAPY_BOOKING && window.THERAPY_BOOKING.wireAll) window.THERAPY_BOOKING.wireAll(el.result);
+  }
+
+  el.q1.appendChild(makeOptions(GOALS, function (goal) {
+    state.goal = goal.key;
+    el.q2sub.textContent = goal.label + ". ";
+    el.q2.appendChild(makeOptions(STYLES, function (style) {
+      state.style = style.key;
+      show(3);
+      renderResult();
+    }));
+    show(2);
+    var first = el.q2.querySelector("button");
+    if (first) first.focus();
+  }));
+
+  el.edit.addEventListener("click", function () {
+    show(2);
+    var first = el.q2.querySelector("button");
+    if (first) first.focus();
+  });
+
+  el.back.addEventListener("click", function () {
+    state.style = null;
+    el.q2.innerHTML = "";
+    show(1);
+    var first = el.q1.querySelector("button");
+    if (first) first.focus();
+  });
+
+  el.again.addEventListener("click", function () {
+    state = { goal: null, style: null };
+    el.q2.innerHTML = "";
+    el.result.innerHTML = "";
+    show(1);
+    var first = el.q1.querySelector("button");
+    if (first) first.focus();
+  });
+
+  show(1);
+})();
+</script>
+
+</main>
+<section class="crisis" aria-label="Emergency and crisis support">
+  <div class="wrap">
+    <p><strong>In an emergency call 000.</strong> If you need to talk to someone now: Lifeline <a href="tel:131114">13 11 14</a> &middot; Beyond Blue <a href="tel:1300224636">1300 22 4636</a> &middot; 13YARN <a href="tel:139276">13 92 76</a> &middot; 1800RESPECT <a href="tel:1800737732">1800 737 732</a>.</p>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="f-brand">
+        <img src="/uploads/therapy-wordmark-brass.png" alt="THERAPY" width="2502" height="323">
+        <p>A neurowellness centre in Eltham, Melbourne. Psychology, recovery, movement and food in one place — book a single session or join as a member.</p>
+        <p class="tiny">Open 7 days &middot; <a href="https://www.instagram.com/yourtherapy.au/" target="_blank" rel="noopener">Instagram</a> &middot; <a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a></p>
+      </div>
+      <div class="f-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="/services.html">What you can book</a></li>
+          <li><a href="/memberships.html">Memberships</a></li>
+          <li><a href="/studio.html">THERAPY Studio</a></li>
+          <li><a href="/menu.html">Café &amp; shop</a></li>
+          <li><a href="/gift-vouchers.html">Gift vouchers</a></li>
+          <li><a href="/events.html">Private events</a></li>
+          <li><a href="/sorrento.html">Hotel Sorrento residency</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h4>About</h4>
+        <ul>
+          <li><a href="/start-here.html">Where do I start?</a></li>
+          <li><a href="/about.html">Our story</a></li>
+          <li><a href="/about.html#neurowellness">What neurowellness means</a></li>
+          <li><a href="/iv-therapy.html">IV therapy &amp; nursing</a></li>
+          <li><a href="/visit.html#faqs">Common questions</a></li>
+          <li><a href="/referral-form/">Refer a client</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h4>Visit</h4>
+        <address>
+          1445 Main Road, Eltham VIC 3095<br>
+          <a href="tel:+61456582489">0456 582 489</a><br>
+          <a href="mailto:hello@yourtherapy.au">hello@yourtherapy.au</a><br><br>
+          Centre: Mon–Fri 7am–5pm &middot; Sat–Sun 7am–3pm<br>
+          Café: Mon–Fri 8am–3pm &middot; Sat–Sun 8am–3pm
+        </address>
+        <p class="tiny" style="margin-top:14px"><a href="/visit.html">Directions &amp; parking →</a></p>
+      </div>
+    </div>
+    <div class="f-base">
+      <p>THERAPY™ acknowledges the Wurundjeri Woi-wurrung people of the Kulin Nation, Traditional Custodians of the land on which we work in Eltham, and the Bunurong people in Sorrento, and pays respect to Elders past and present. We are committed to culturally safe, trauma-informed and inclusive care. NDIS registered provider.</p>
+      <p>© 2026 THERAPY™ &middot; <a href="/terms-conditions/">Terms</a> &middot; <a href="/privacy-policy/">Privacy</a></p>
+    </div>
+  </div>
+</footer>
 </body>
 </html>
