@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
+<style>
+body{font-family:'Open Sans',sans-serif}
+@media (max-width:640px){
+  header>a[href="sorrento.html"]{padding:8px 12px !important}
+  header>div{padding:10px 16px !important;gap:10px !important}
+  header>div a[href="sorrento.html"]{display:none !important}
+  header>div a[href="portal.html"]{min-height:40px !important;padding:0 14px !important;font-size:11px !important}
+  header button[aria-label="Menu"]{width:42px !important;height:42px !important}
+}
+</style>
 </head>
 <body>
 <x-dc>
@@ -673,7 +683,7 @@
             <span style="flex:none;width:20px;height:20px;border-radius:6px;border:1px solid #C7A876;display:inline-flex;align-items:center;justify-content:center;color:#2A1D10;background:{{ retreatsCheckBg }};font-size:13px;font-weight:700;margin-top:1px">{{ retreatsCheck }}</span>
             <span>
               <span style="display:block;font-family:'Open Sans',sans-serif;font-size:13.5px;font-weight:600;color:#F2ECE3">Sign up to be a part of our 2027 retreats</span>
-              <span style="display:block;font-size:12px;line-height:1.55;color:#B7A992;margin-top:3px">Register your interest and you'll be first invited when dates and destinations are announced.</span>
+              <span style="display:block;font-family:'Open Sans',sans-serif;font-size:12px;line-height:1.55;color:#B7A992;margin-top:3px">Register your interest and you'll be first invited when dates and destinations are announced.</span>
             </span>
           </button>
           <span style="font-size:12px;color:#8F7B62">No spam, unsubscribe anytime.</span>
@@ -817,7 +827,7 @@ class Component extends DCLogic {
   words = ['Healing','Revitalisation','Connection','Balance','Relaxation','Empowerment','Nourishment','Recovery','Transformation','Longevity'];
   wordRef = React.createRef();
   state = Object.assign({}, this.state, { fdOpen: false });
-  fdTimer = setTimeout(() => this.setState({ fdOpen: true }), 1400);
+  fdTimer = null;
   loadBlobVideos() {
     document.querySelectorAll('video[data-blobsrc]').forEach(v => {
       if (v.dataset.blobLoaded) return;
@@ -887,7 +897,13 @@ class Component extends DCLogic {
     if(!window.THERAPY_EXPERTISE){ const w=()=>window.THERAPY_EXPERTISE?this.forceUpdate():setTimeout(w,50); w(); }
     window.addEventListener('resize',()=>{ clearTimeout(this._rz); this._rz=setTimeout(()=>this.forceUpdate(),120); });
     let eoySeen = false; try { eoySeen = sessionStorage.getItem('eoyBubbleSeen') === '1'; } catch (e) {}
-    if (!eoySeen) this._eoyT = setTimeout(() => { if (!this.state.chatOpen) this.setState({ eoyOpen: true }); }, 5000);
+    if (!eoySeen) {
+      const openEoy = () => { if (this._eoyDone) return; if (this.state.chatOpen) return; this._eoyDone = true; this.setState({ eoyOpen: true }); window.removeEventListener('scroll', onEoyScroll); clearTimeout(this._eoyT); };
+      const onEoyScroll = () => { if ((window.scrollY || window.pageYOffset || 0) > 900) openEoy(); };
+      window.addEventListener('scroll', onEoyScroll, { passive: true });
+      this._eoyScroll = onEoyScroll;
+      this._eoyT = setTimeout(openEoy, 45000);
+    }
     this.loadBlobVideos();
     this.setupLightbox();
     this.setupHeroSound();
@@ -913,7 +929,7 @@ class Component extends DCLogic {
     }, 60);
   }
   componentDidUpdate() { this.loadBlobVideos(); }
-  componentWillUnmount() { clearInterval(this._t); clearTimeout(this._eoyT); if (this._io) this._io.disconnect(); }
+  componentWillUnmount() { clearInterval(this._t); clearTimeout(this._eoyT); if (this._eoyScroll) window.removeEventListener('scroll', this._eoyScroll); if (this._io) this._io.disconnect(); }
   menu() {
     return {
       'Breakfast': { note: 'All morning', items: [

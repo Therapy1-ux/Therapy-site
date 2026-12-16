@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
+<style>
+body{font-family:'Open Sans',sans-serif}
+button{font-family:'Open Sans',sans-serif}
+</style>
 </head>
 <body>
 <x-dc>
@@ -373,7 +377,13 @@ class Component extends DCLogic {
 
   componentDidMount() {
     let eoySeen = false; try { eoySeen = sessionStorage.getItem('eoyBubbleSeen') === '1'; } catch (e) {}
-    if (!eoySeen) this._eoyT = setTimeout(() => this.setState({ eoyOpen: true }), 6000);
+    if (!eoySeen) {
+      const openEoy = () => { if (this._eoyDone) return; this._eoyDone = true; clearTimeout(this._eoyT);
+        if (this._eoyScroll) window.removeEventListener('scroll', this._eoyScroll); this.setState({ eoyOpen: true }); };
+      this._eoyScroll = () => { if ((window.scrollY || 0) > 800) openEoy(); };
+      window.addEventListener('scroll', this._eoyScroll, { passive: true });
+      this._eoyT = setTimeout(openEoy, 30000);
+    }
     document.querySelectorAll('video[data-blobsrc]').forEach(v => {
       if (v.dataset.blobLoaded) return; v.dataset.blobLoaded = '1';
       fetch(v.dataset.blobsrc).then(r => r.blob()).then(b => {
