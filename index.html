@@ -827,7 +827,7 @@ class Component extends DCLogic {
   words = ['Healing','Revitalisation','Connection','Balance','Relaxation','Empowerment','Nourishment','Recovery','Transformation','Longevity'];
   wordRef = React.createRef();
   state = Object.assign({}, this.state, { fdOpen: false });
-  fdTimer = null;
+  fdTimer = setTimeout(() => this.setState({ fdOpen: true }), 1400);
   loadBlobVideos() {
     document.querySelectorAll('video[data-blobsrc]').forEach(v => {
       if (v.dataset.blobLoaded) return;
