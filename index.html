@@ -722,6 +722,38 @@
   </div>
 </div>
 </x-dc>
+<div id="th-sticky-nav" role="navigation" aria-label="Quick navigation" style="position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 18px;min-height:56px;background:rgba(20,13,7,0.93);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(227,185,140,0.22);transform:translateY(-110%);visibility:hidden;transition:transform .28s ease,visibility .28s ease">
+  <a href="index.html" style="font-family:'Marcellus',serif;font-size:17px;letter-spacing:0.2em;color:#F2ECE3;text-decoration:none;white-space:nowrap">THERAPY<sup style="font-size:8px;letter-spacing:0.1em">&#8482;</sup></a>
+  <div style="display:flex;align-items:center;gap:10px">
+    <button type="button" id="th-sticky-menu" aria-label="Menu" style="display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:42px;height:42px;padding:10px;background:rgba(18,12,6,0.35);border:1px solid rgba(227,185,140,0.35);border-radius:6px;cursor:pointer">
+      <span style="display:block;height:1.5px;background:#E8C9A6;width:100%"></span>
+      <span style="display:block;height:1.5px;background:#E8C9A6;width:100%"></span>
+      <span style="display:block;height:1.5px;background:#E8C9A6;width:70%"></span>
+    </button>
+    <a href="https://momence.com/appointments/appointment-reservation/143784" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 20px;border-radius:999px;background:linear-gradient(135deg,#E3B98C 0%,#BD8A4C 60%,#A87A42 100%);color:#241A11;font-size:12.5px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;text-decoration:none;white-space:nowrap">Book now</a>
+  </div>
+</div>
+<script>
+(function(){
+  var bar=document.getElementById('th-sticky-nav');
+  if(!bar) return;
+  var btn=document.getElementById('th-sticky-menu');
+  function apply(){
+    var y=window.scrollY||document.documentElement.scrollTop||0;
+    var on=y>200;
+    bar.style.transform=on?'translateY(0)':'translateY(-110%)';
+    bar.style.visibility=on?'visible':'hidden';
+  }
+  window.addEventListener('scroll',apply,{passive:true});
+  window.addEventListener('resize',apply);
+  apply();
+  if(btn) btn.addEventListener('click',function(){
+    var hb=document.querySelector('header button[aria-label="Menu"]');
+    if(hb){ hb.click(); bar.style.transform='translateY(-110%)'; bar.style.visibility='hidden'; }
+  });
+})();
+</script>
+
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900},&quot;showGutMind&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;showWhy&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;showServices&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;showMemberships&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;showGifts&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;showEvents&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;showVisit&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;showAnnouncementBar&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;bookingUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;https://momence.com/appointments/appointment-reservation/143784&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
 class Component extends DCLogic {
   state = { wordIdx: 0, activeTab: 'Breakfast', showProtocolPopup: false, showFathersDayPopup: false, chatOpen: false, chatStep: 0, chatGoal: null, chatStyle: null, aiThread: [], aiInput: '', aiLoading: false };
