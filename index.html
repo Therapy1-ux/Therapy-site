@@ -56,6 +56,8 @@ body{font-family:'Open Sans',sans-serif}
   @media (prefers-reduced-motion:reduce){.dcwrap>section.reveal{opacity:1;transform:none}}
   @keyframes pressMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
   @media (prefers-reduced-motion:reduce){[data-press-track]{animation:none!important}}
+  @media (min-width:1024px){.chat-pill{left:auto!important;right:28px}.chat-panel{left:auto!important;right:28px}}
+  @media (max-width:720px){.season-split{grid-template-columns:1fr!important}}
   .dcwrap section img{transition:transform .65s cubic-bezier(.22,.61,.36,1)}
   .dcwrap section img:hover{transform:scale(1.05)}
   .dcwrap nav a{position:relative}
@@ -76,9 +78,9 @@ body{font-family:'Open Sans',sans-serif}
 
   <!-- ANNOUNCEMENT BAR -->
   
-  <button type="button" onClick="{{ toggleChat }}" aria-label="Wellness concierge" style="position:fixed;left:28px;bottom:28px;z-index:95;display:inline-flex;align-items:center;gap:10px;background:linear-gradient(150deg,#3A2A1B 0%,#241A11 60%,#140D07 100%);border:1px solid rgba(227,185,140,0.4);color:#E8C9A6;font-family:'Open Sans',sans-serif;font-size:13.5px;font-weight:600;padding:13px 22px;border-radius:999px;cursor:pointer;box-shadow:0 16px 40px rgba(10,6,2,0.4)" style-hover="filter:brightness(1.15)"><span style="width:8px;height:8px;border-radius:50%;background:#BD8A4C;display:inline-block"></span>{{ chatButtonLabel }}</button>
+  <button type="button" class="chat-pill" onClick="{{ toggleChat }}" aria-label="Wellness concierge" style="position:fixed;left:28px;bottom:28px;z-index:95;display:inline-flex;align-items:center;gap:10px;background:linear-gradient(150deg,#3A2A1B 0%,#241A11 60%,#140D07 100%);border:1px solid rgba(227,185,140,0.4);color:#E8C9A6;font-family:'Open Sans',sans-serif;font-size:13.5px;font-weight:600;padding:13px 22px;border-radius:999px;cursor:pointer;box-shadow:0 16px 40px rgba(10,6,2,0.4)" style-hover="filter:brightness(1.15)"><span style="width:8px;height:8px;border-radius:50%;background:#BD8A4C;display:inline-block"></span>{{ chatButtonLabel }}</button>
   <sc-if value="{{ chatOpen }}" hint-placeholder-val="{{ false }}">
-  <div style="position:fixed;left:28px;bottom:88px;z-index:96;width:min(400px,calc(100vw - 40px));background:linear-gradient(150deg,#3A2A1B 0%,#241A11 60%,#140D07 100%);border:1px solid rgba(227,185,140,0.35);border-radius:16px;padding:28px 26px 24px;box-shadow:0 28px 70px rgba(10,6,2,0.55);color:#F2ECE3">
+  <div class="chat-panel" style="position:fixed;left:28px;bottom:88px;z-index:96;width:min(400px,calc(100vw - 40px));background:linear-gradient(150deg,#3A2A1B 0%,#241A11 60%,#140D07 100%);border:1px solid rgba(227,185,140,0.35);border-radius:16px;padding:28px 26px 24px;box-shadow:0 28px 70px rgba(10,6,2,0.55);color:#F2ECE3">
     <div style="font-size:11px;font-weight:400;letter-spacing:0.22em;text-transform:uppercase;color:#C7A876;margin-bottom:6px;font-family:'Marcellus',serif">Wellness concierge</div>
     <sc-if value="{{ chatShowingResult }}" hint-placeholder-val="{{ false }}">
       <div style="font-family:'Cormorant Garamond',serif;font-size:23px;line-height:1.14;margin-bottom:8px">{{ chatResultTitle }}</div>
@@ -504,9 +506,9 @@ body{font-family:'Open Sans',sans-serif}
         <a href="https://linktr.ee/YourTherapyy" target="_blank" style="font-size:14px;font-weight:600;color:#F0DBAE;text-decoration:underline;text-underline-offset:4px">Be the first to know →</a>
       </div>
 
-      <div style="display:grid;grid-template-columns:150px 1fr;gap:30px;border-top:1px solid rgba(255,244,222,0.14);padding-top:34px;border-top:none;padding-top:0;margin-bottom:38px">
+      <div class="season-split" style="display:grid;grid-template-columns:150px 1fr;gap:30px;border-top:1px solid rgba(255,244,222,0.14);padding-top:34px;border-top:none;padding-top:0;margin-bottom:38px">
         <div><div style="font-family:'Cormorant Garamond',serif;font-size:30px;color:#FBF6EA;line-height:1">Rituals</div><div style="font-size:11px;font-weight:400;letter-spacing:0.18em;text-transform:uppercase;color:#E3D0A9;margin-top:8px;font-family:'Marcellus',serif">Always on</div></div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px">
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px">
           <a href="https://momence.com/u/therapy-JtQjAN" target="_blank" style="position:relative;background:linear-gradient(160deg,rgba(255,244,222,0.08) 0%,rgba(255,244,222,0.02) 100%);border:1px solid rgba(255,244,222,0.2);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:9px;transition:transform .25s ease,border-color .25s ease" style-hover="transform:translateY(-3px);border-color:#F0DBAE">
             <span style="font-size:10.5px;font-weight:400;letter-spacing:0.18em;text-transform:uppercase;color:#F5E3BE;font-family:'Marcellus',serif">On break · Back 28 December</span>
             <span style="font-family:'Cormorant Garamond',serif;font-size:23px;color:#FBF6EA;line-height:1.1"><span style="font-family:'Marcellus',serif;font-weight:400;letter-spacing:0.06em">THERAPY</span> Run Club</span>
@@ -530,7 +532,7 @@ body{font-family:'Open Sans',sans-serif}
 
 
       <div><div style="font-family:'Cormorant Garamond',serif;font-size:30px;color:#FBF6EA;line-height:1">December</div><div style="font-size:11px;font-weight:400;letter-spacing:0.18em;text-transform:uppercase;color:#E3D0A9;margin-top:8px;font-family:'Marcellus',serif">3 moments</div></div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px">
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px">
           <a href="events.html" style="position:relative;grid-column:1/-1;overflow:hidden;background:linear-gradient(135deg,#4E361F 0%,#7C5B38 22%,#BD8A4C 48%,#E3B98C 62%,#A87A42 80%,#4E361F 100%);border:1px solid #E8C9A6;border-radius:16px;padding:clamp(26px,3.4vw,40px);display:flex;flex-direction:column;gap:12px;box-shadow:0 18px 44px rgba(0,0,0,0.35),inset 0 1px 0 rgba(255,244,222,0.45);transition:transform .25s ease,box-shadow .25s ease" style-hover="transform:translateY(-3px);box-shadow:0 24px 56px rgba(0,0,0,0.45),inset 0 1px 0 rgba(255,244,222,0.55)">
             <span style="position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,250,235,0.28) 46%,transparent 58%);pointer-events:none"></span>
             <span style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,12,6,0.62) 0%,rgba(18,12,6,0.28) 60%,rgba(18,12,6,0.1) 100%);pointer-events:none"></span>
@@ -547,7 +549,7 @@ body{font-family:'Open Sans',sans-serif}
           <div style="position:relative;grid-column:1/-1;border:1px dashed rgba(255,244,222,0.35);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:9px;justify-content:center">
             <span style="font-size:10.5px;font-weight:400;letter-spacing:0.18em;text-transform:uppercase;color:#F5E3BE;font-family:'Marcellus',serif">Closed 21 December · Reopen 18 January</span>
             <span style="font-family:'Cormorant Garamond',serif;font-size:23px;color:#FBF6EA;line-height:1.1">We close to rest, too</span>
-            <span style="font-size:13px;line-height:1.55;color:#EFE4CF">We close to reset our nervous systems too — thank you for an incredible year of <span style="font-family:'Marcellus',serif;font-weight:400;letter-spacing:0.06em">THERAPY</span>. Merry Christmas and Happy New Year — looking forward to building a greater community in 2027.</span>
+            <span style="font-size:13px;line-height:1.55;color:#EFE4CF">We close to reset our nervous systems too — thank you for an incredible year of <span style="font-family:'Marcellus',serif;font-weight:400;letter-spacing:0.06em;margin-right:-0.06em">THERAPY</span>. Merry Christmas and Happy New Year — looking forward to building a greater community in 2027.</span>
           </div>
           <a href="sorrento.html" style="position:relative;grid-column:1/-1;background:linear-gradient(160deg,rgba(255,244,222,0.12) 0%,rgba(255,244,222,0.03) 100%);border:1px solid #F0DBAE;border-radius:16px;padding:clamp(26px,3.4vw,40px);display:flex;flex-direction:column;gap:12px;transition:transform .25s ease,border-color .25s ease" style-hover="transform:translateY(-3px);border-color:#F0DBAE">
             <span style="font-size:10.5px;font-weight:400;letter-spacing:0.18em;text-transform:uppercase;color:#F5E3BE;font-family:'Marcellus',serif">27 December – 17 January · Sorrento</span>
@@ -1109,5 +1111,6 @@ class Component extends DCLogic {
   }
 }
 </script>
+<script src="assets/wordmark.js" defer></script>
 </body>
 </html>
